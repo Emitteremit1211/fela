@@ -1,5 +1,5 @@
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -23,6 +23,8 @@ import GalleryManagement from "./GalleryManagement";
 import WhatsOnManagement from "./WhatsOnManagement";
 import VisitBookingsManagement from "./VisitBookingsManagement";
 import UsersManagement from "./UsersManagement";
+
+const INACTIVITY_LIMIT = 5 * 60 * 1000; // 5 minutes
 
 const navigation = [
   { label: "Overview", icon: LayoutDashboard, view: "overview" },
@@ -70,6 +72,81 @@ export default function AdminDashboard() {
 
   const [userRole, setUserRole] = useState(null);
   const [roleLoading, setRoleLoading] = useState(true);
+
+  const inactivityTimerRef = useRef(null);
+  const loggingOutRef = useRef(false);
+
+  // Automatically sign out after five minutes without activity.
+  const handleInactivityLogout = useCallback(async () => {
+    if (loggingOutRef.current) return;
+
+    loggingOutRef.current = true;
+
+    if (inactivityTimerRef.current) {
+      clearTimeout(inactivityTimerRef.current);
+      inactivityTimerRef.current = null;
+    }
+
+    try {
+      await logout();
+    } catch (err) {
+      console.error("Automatic logout failed:", err);
+    } finally {
+      window.location.replace("/admin/login?reason=inactive");
+    }
+  }, [logout]);
+
+  // Reset the inactivity timer whenever the admin interacts with the page.
+  const resetInactivityTimer = useCallback(() => {
+    if (loggingOutRef.current) return;
+
+    if (inactivityTimerRef.current) {
+      clearTimeout(inactivityTimerRef.current);
+    }
+
+    inactivityTimerRef.current = setTimeout(
+      handleInactivityLogout,
+      INACTIVITY_LIMIT
+    );
+  }, [handleInactivityLogout]);
+
+  useEffect(() => {
+    if (!user?.id) return;
+
+    loggingOutRef.current = false;
+
+    const activityEvents = [
+      "mousemove",
+      "mousedown",
+      "keydown",
+      "scroll",
+      "touchstart",
+      "click",
+      "wheel",
+    ];
+
+    const handleActivity = () => {
+      resetInactivityTimer();
+    };
+
+    activityEvents.forEach((event) => {
+      window.addEventListener(event, handleActivity, { passive: true });
+    });
+
+    // Start the five-minute timer immediately.
+    resetInactivityTimer();
+
+    return () => {
+      activityEvents.forEach((event) => {
+        window.removeEventListener(event, handleActivity);
+      });
+
+      if (inactivityTimerRef.current) {
+        clearTimeout(inactivityTimerRef.current);
+        inactivityTimerRef.current = null;
+      }
+    };
+  }, [user?.id, resetInactivityTimer]);
 
   // Load the signed-in user's own role.
   useEffect(() => {
@@ -203,12 +280,23 @@ export default function AdminDashboard() {
   }, []);
 
   const handleLogout = async () => {
+    if (loggingOutRef.current) return;
+
+    loggingOutRef.current = true;
+
+    if (inactivityTimerRef.current) {
+      clearTimeout(inactivityTimerRef.current);
+      inactivityTimerRef.current = null;
+    }
+
     try {
       await logout();
-      window.location.href = "/admin/login";
+      window.location.replace("/admin/login");
     } catch (err) {
+      loggingOutRef.current = false;
       console.error("Logout failed:", err);
       setError(`Unable to sign out: ${getErrorMessage(err)}`);
+      resetInactivityTimer();
     }
   };
 
