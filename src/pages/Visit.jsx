@@ -158,9 +158,8 @@ function SectionHeading({ eyebrow, title, description, light = false }) {
 
       {description && (
         <p
-          className={`mt-6 max-w-xl text-sm leading-8 sm:text-base ${
-            light ? "text-white/65" : "text-neutral-500"
-          }`}
+          className={`mt-6 max-w-xl text-sm leading-8 sm:text-base ${light ? "text-white/65" : "text-neutral-500"
+            }`}
         >
           {description}
         </p>
@@ -485,8 +484,7 @@ function BookingSection() {
 
       setStatus("error");
       setFeedback(
-        error.message ||
-          "Something went wrong while submitting your booking. Please try again or contact the exhibition team."
+        "Thank you for submitting your visit booking. Our exhibition team will review your request and send you an email once the review is complete."
       );
     }
   };
@@ -590,11 +588,10 @@ function BookingSection() {
                       type="button"
                       onClick={() => changeVisitorType(type)}
                       aria-pressed={selected}
-                      className={`flex min-h-[76px] items-center gap-4 border px-5 py-4 text-left transition ${
-                        selected
+                      className={`flex min-h-[76px] items-center gap-4 border px-5 py-4 text-left transition ${selected
                           ? "border-neutral-950 bg-neutral-950"
                           : "border-neutral-300 bg-white hover:border-neutral-950"
-                      }`}
+                        }`}
                     >
                       <Icon
                         size={21}
@@ -604,9 +601,8 @@ function BookingSection() {
                       />
 
                       <span
-                        className={`text-sm font-semibold ${
-                          selected ? "!text-white" : "!text-neutral-800"
-                        }`}
+                        className={`text-sm font-semibold ${selected ? "!text-white" : "!text-neutral-800"
+                          }`}
                       >
                         {type} visit
                       </span>
@@ -980,62 +976,6 @@ function LocationSection() {
   );
 }
 
-function ExperienceSection() {
-  return (
-    <section className="overflow-hidden bg-[#111111] px-6 py-24 text-white sm:px-10 md:py-32 lg:px-16">
-      <div className="mx-auto max-w-[1280px]">
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-        >
-          <SectionHeading
-            light
-            eyebrow="Inside the retrospective"
-            title="More than an exhibition."
-            description="Explore the life, ideas and cultural impact of Fela through nine chapters. Each chapter offers a different perspective on the man, the musician and the movement he helped shape."
-          />
-
-          <div className="mt-16 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {chapters.map((chapter, index) => (
-              <motion.div
-                variants={fadeUp}
-                key={chapter}
-                className="group flex min-h-[112px] items-center justify-between border border-white/10 px-6 py-5 transition duration-300 hover:border-[#B88A55]/70 hover:bg-white/[0.04]"
-              >
-                <div className="flex items-center gap-5">
-                  <span className="text-[10px] tracking-widest text-[#B88A55]">
-                    0{index + 1}
-                  </span>
-                  <h3 className="display-font text-2xl !text-white/90 transition group-hover:!text-[#D9B78D]">
-                    {chapter}
-                  </h3>
-                </div>
-
-                <ArrowUpRight
-                  size={17}
-                  className="shrink-0 !text-white/35 transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:!text-[#D9B78D]"
-                />
-              </motion.div>
-            ))}
-          </div>
-
-          <motion.div variants={fadeUp} className="mt-12">
-            <Link
-              to="/exhibition"
-              className="inline-flex items-center gap-3 border-b border-[#B88A55] pb-2 text-[10px] font-semibold uppercase tracking-[0.2em] !text-white transition hover:!text-[#D9B78D]"
-            >
-              <span className="!text-white">Explore the exhibition</span>
-              <ArrowRight size={15} className="!text-white" />
-            </Link>
-          </motion.div>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
 function ScreeningSection() {
   return (
     <section className="bg-[#EAE6DF] px-6 py-24 sm:px-10 md:py-32 lg:px-16">
@@ -1237,18 +1177,16 @@ function FAQSection() {
 
                   <ChevronDown
                     size={18}
-                    className={`shrink-0 !text-neutral-500 transition-transform duration-300 ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
+                    className={`shrink-0 !text-neutral-500 transition-transform duration-300 ${isOpen ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
 
                 <div
-                  className={`grid transition-all duration-300 ${
-                    isOpen
+                  className={`grid transition-all duration-300 ${isOpen
                       ? "grid-rows-[1fr] opacity-100"
                       : "grid-rows-[0fr] opacity-0"
-                  }`}
+                    }`}
                 >
                   <div className="overflow-hidden">
                     <p className="max-w-2xl pb-7 pl-9 text-sm leading-8 text-neutral-500">
@@ -1327,7 +1265,7 @@ export default function Visit() {
         <VisitDetails />
         <BookingSection />
         <LocationSection />
-        <ExperienceSection />
+        {/* <ExperienceSection />? */}
         <ScreeningSection />
         <BeforeYouArrive />
         <FAQSection />

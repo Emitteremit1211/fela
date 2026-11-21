@@ -1,3 +1,7 @@
 
 [functions.manage-admin-users]
 verify_jwt = false
+[functions.send-booking-approval]
+verify_jwt = false
+[functions.send-booking-status-email]
+verify_jwt = false
