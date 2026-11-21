@@ -466,7 +466,7 @@ function BookingSection() {
 
       setStatus("success");
       setFeedback(
-        "Your booking request has been submitted successfully. The exhibition team will review your request and get in touch using the contact details you provided."
+        "Your booking request has been submitted successfully. The exhibition team will review your request and get in touch using the email details you provided."
       );
 
       setFormData({
