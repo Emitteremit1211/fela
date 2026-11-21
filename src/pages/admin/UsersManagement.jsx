@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useState } from "react";
 import {
   Users,
@@ -19,6 +18,61 @@ import {
 } from "lucide-react";
 
 import { supabase } from "../../lib/supabaseClient";
+
+/* ------------------------------------------------------------------ */
+/* BUTTON STYLES                                                       */
+/* Shared look: lift on hover, press-down on click, visible focus ring */
+/* ------------------------------------------------------------------ */
+const btnBase =
+  "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-md text-xs font-medium " +
+  "transition-all duration-200 ease-out select-none " +
+  "hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.96] " +
+  "focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 " +
+  "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 " +
+  "disabled:hover:shadow-none disabled:active:scale-100";
+
+// Main action (Add administrator, Send invitation, Confirm...)
+const btnPrimary =
+  `${btnBase} bg-gradient-to-r from-[#171717] to-[#333] px-5 py-3 text-white ` +
+  "shadow-md shadow-black/20 hover:from-[#a77b45] hover:to-[#c9a063] " +
+  "hover:shadow-lg hover:shadow-[#a77b45]/40 focus-visible:ring-[#a77b45]";
+
+// Secondary (Refresh, Edit email)
+const btnOutline =
+  `${btnBase} border border-[#e8e4dd] bg-white px-4 py-3 text-gray-600 ` +
+  "hover:border-[#a77b45] hover:bg-[#fbf7f1] hover:text-[#a77b45] " +
+  "hover:shadow-md hover:shadow-[#a77b45]/15 focus-visible:ring-[#a77b45]";
+
+// Cancel / Back
+const btnCancel =
+  `${btnBase} border border-gray-200 bg-white py-3 text-gray-600 ` +
+  "hover:border-gray-300 hover:bg-gray-50 hover:shadow-md hover:shadow-black/5 " +
+  "focus-visible:ring-gray-400";
+
+// Small row actions
+const btnSmall = "px-3 py-2";
+
+const btnWarn =
+  `${btnBase} ${btnSmall} border border-orange-200 bg-orange-50/60 text-orange-700 ` +
+  "hover:border-orange-500 hover:bg-orange-500 hover:text-white " +
+  "hover:shadow-md hover:shadow-orange-500/30 focus-visible:ring-orange-400";
+
+const btnSuccess =
+  `${btnBase} ${btnSmall} border border-green-200 bg-green-50/60 text-green-700 ` +
+  "hover:border-green-600 hover:bg-green-600 hover:text-white " +
+  "hover:shadow-md hover:shadow-green-600/30 focus-visible:ring-green-500";
+
+const btnDanger =
+  `${btnBase} ${btnSmall} border border-red-200 bg-red-50/60 text-red-600 ` +
+  "hover:border-red-600 hover:bg-red-600 hover:text-white " +
+  "hover:shadow-md hover:shadow-red-600/30 focus-visible:ring-red-500";
+
+// Round close (X) button for modals
+const btnClose =
+  "group flex h-9 w-9 items-center justify-center rounded-full text-gray-400 " +
+  "transition-all duration-200 hover:rotate-90 hover:bg-gray-100 hover:text-black " +
+  "active:scale-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a77b45] " +
+  "disabled:opacity-50 disabled:hover:rotate-0";
 
 export default function UsersManagement({ onBack }) {
   const [users, setUsers] = useState([]);
@@ -303,9 +357,12 @@ export default function UsersManagement({ onBack }) {
           <button
             type="button"
             onClick={onBack}
-            className="mb-5 text-xs text-gray-500 hover:text-[#a77b45]"
+            className="group mb-5 inline-flex items-center gap-1.5 text-xs text-gray-500 transition-colors hover:text-[#a77b45] focus:outline-none focus-visible:underline"
           >
-            ← Back to overview
+            <span className="transition-transform duration-200 group-hover:-translate-x-1">
+              ←
+            </span>
+            Back to overview
           </button>
 
           <p className="mb-3 text-[10px] uppercase tracking-[0.25em] text-[#a77b45]">
@@ -327,13 +384,17 @@ export default function UsersManagement({ onBack }) {
             type="button"
             onClick={loadUsers}
             disabled={loading}
-            className="flex items-center gap-2 border border-[#e8e4dd] bg-white px-4 py-3 text-xs text-gray-600 hover:border-[#a77b45] disabled:opacity-50"
+            className={btnOutline}
           >
             <RefreshCw
               size={15}
-              className={loading ? "animate-spin" : ""}
+              className={
+                loading
+                  ? "animate-spin"
+                  : "transition-transform duration-500 group-hover:rotate-180"
+              }
             />
-            Refresh
+            {loading ? "Refreshing..." : "Refresh"}
           </button>
 
           <button
@@ -342,9 +403,12 @@ export default function UsersManagement({ onBack }) {
               clearMessages();
               setShowInvite(true);
             }}
-            className="flex items-center gap-2 bg-[#171717] px-4 py-3 text-xs text-white transition hover:bg-[#a77b45]"
+            className={btnPrimary}
           >
-            <UserPlus size={16} />
+            <UserPlus
+              size={16}
+              className="transition-transform duration-200 group-hover:scale-125 group-hover:-rotate-6"
+            />
             Add administrator
           </button>
         </div>
@@ -505,7 +569,9 @@ export default function UsersManagement({ onBack }) {
                         >
                           <span
                             className={`h-1.5 w-1.5 rounded-full ${
-                              isActive ? "bg-green-600" : "bg-red-500"
+                              isActive
+                                ? "animate-pulse bg-green-600"
+                                : "bg-red-500"
                             }`}
                           />
                           {isActive ? "Active" : "Deactivated"}
@@ -534,9 +600,12 @@ export default function UsersManagement({ onBack }) {
                             title="Change email"
                             onClick={() => openEmailEditor(item)}
                             disabled={isProcessing}
-                            className="inline-flex items-center gap-2 border border-[#e8e4dd] px-3 py-2 text-xs text-gray-600 transition hover:border-[#a77b45] hover:text-[#a77b45] disabled:opacity-50"
+                            className={`${btnOutline} ${btnSmall} !py-2 !px-3`}
                           >
-                            <Pencil size={13} />
+                            <Pencil
+                              size={13}
+                              className="transition-transform duration-200 group-hover:-rotate-12 group-hover:scale-110"
+                            />
                             <span>Edit email</span>
                           </button>
 
@@ -553,11 +622,9 @@ export default function UsersManagement({ onBack }) {
                                   handleStatusChange(item)
                                 }
                                 disabled={isProcessing}
-                                className={`inline-flex items-center gap-2 border px-3 py-2 text-xs transition disabled:opacity-50 ${
-                                  isActive
-                                    ? "border-orange-100 text-orange-700 hover:bg-orange-50"
-                                    : "border-green-100 text-green-700 hover:bg-green-50"
-                                }`}
+                                className={
+                                  isActive ? btnWarn : btnSuccess
+                                }
                               >
                                 {isProcessing ? (
                                   <Loader2
@@ -565,9 +632,15 @@ export default function UsersManagement({ onBack }) {
                                     className="animate-spin"
                                   />
                                 ) : isActive ? (
-                                  <PowerOff size={13} />
+                                  <PowerOff
+                                    size={13}
+                                    className="transition-transform duration-200 group-hover:scale-125"
+                                  />
                                 ) : (
-                                  <Power size={13} />
+                                  <Power
+                                    size={13}
+                                    className="transition-transform duration-200 group-hover:scale-125"
+                                  />
                                 )}
                                 <span>
                                   {isActive ? "Deactivate" : "Reactivate"}
@@ -579,7 +652,7 @@ export default function UsersManagement({ onBack }) {
                                 title="Permanently delete administrator"
                                 onClick={() => handleDelete(item)}
                                 disabled={isProcessing}
-                                className="inline-flex items-center gap-2 border border-red-100 px-3 py-2 text-xs text-red-600 transition hover:bg-red-50 disabled:opacity-50"
+                                className={btnDanger}
                               >
                                 {isProcessing ? (
                                   <Loader2
@@ -587,7 +660,10 @@ export default function UsersManagement({ onBack }) {
                                     className="animate-spin"
                                   />
                                 ) : (
-                                  <Trash2 size={13} />
+                                  <Trash2
+                                    size={13}
+                                    className="transition-transform duration-200 group-hover:rotate-12 group-hover:scale-125"
+                                  />
                                 )}
                                 <span>Delete</span>
                               </button>
@@ -625,7 +701,7 @@ export default function UsersManagement({ onBack }) {
               <button
                 type="button"
                 onClick={() => !submitting && setShowInvite(false)}
-                className="text-gray-400 hover:text-black"
+                className={btnClose}
                 aria-label="Close"
               >
                 <X size={20} />
@@ -665,7 +741,7 @@ export default function UsersManagement({ onBack }) {
                   type="button"
                   onClick={() => setShowInvite(false)}
                   disabled={submitting}
-                  className="flex-1 border border-gray-200 py-3 text-xs text-gray-600"
+                  className={`${btnCancel} flex-1`}
                 >
                   Cancel
                 </button>
@@ -673,7 +749,7 @@ export default function UsersManagement({ onBack }) {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex flex-1 items-center justify-center gap-2 bg-[#171717] py-3 text-xs text-white hover:bg-[#a77b45] disabled:opacity-60"
+                  className={`${btnPrimary} flex-1 !py-3`}
                 >
                   {submitting ? (
                     <>
@@ -682,7 +758,10 @@ export default function UsersManagement({ onBack }) {
                     </>
                   ) : (
                     <>
-                      <UserPlus size={15} />
+                      <UserPlus
+                        size={15}
+                        className="transition-transform duration-200 group-hover:scale-125"
+                      />
                       Send invitation
                     </>
                   )}
@@ -714,7 +793,7 @@ export default function UsersManagement({ onBack }) {
                 type="button"
                 onClick={closeEmailEditor}
                 disabled={submitting}
-                className="text-gray-400 hover:text-black disabled:opacity-50"
+                className={btnClose}
                 aria-label="Close"
               >
                 <X size={20} />
@@ -769,7 +848,7 @@ export default function UsersManagement({ onBack }) {
                     type="button"
                     onClick={closeEmailEditor}
                     disabled={submitting}
-                    className="flex-1 border border-gray-200 py-3 text-xs text-gray-600"
+                    className={`${btnCancel} flex-1`}
                   >
                     Cancel
                   </button>
@@ -777,7 +856,7 @@ export default function UsersManagement({ onBack }) {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="flex flex-1 items-center justify-center gap-2 bg-[#171717] py-3 text-xs text-white hover:bg-[#a77b45] disabled:opacity-60"
+                    className={`${btnPrimary} flex-1 !py-3`}
                   >
                     {submitting ? (
                       <>
@@ -789,7 +868,10 @@ export default function UsersManagement({ onBack }) {
                       </>
                     ) : (
                       <>
-                        <Mail size={15} />
+                        <Mail
+                          size={15}
+                          className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-125"
+                        />
                         Send confirmation code
                       </>
                     )}
@@ -857,7 +939,7 @@ export default function UsersManagement({ onBack }) {
                       clearMessages();
                     }}
                     disabled={submitting}
-                    className="flex-1 border border-gray-200 py-3 text-xs text-gray-600"
+                    className={`${btnCancel} flex-1`}
                   >
                     Back
                   </button>
@@ -865,7 +947,7 @@ export default function UsersManagement({ onBack }) {
                   <button
                     type="submit"
                     disabled={submitting || confirmationCode.length !== 6}
-                    className="flex flex-1 items-center justify-center gap-2 bg-[#171717] py-3 text-xs text-white hover:bg-[#a77b45] disabled:opacity-50"
+                    className={`${btnPrimary} flex-1 !py-3`}
                   >
                     {submitting ? (
                       <>
@@ -877,7 +959,10 @@ export default function UsersManagement({ onBack }) {
                       </>
                     ) : (
                       <>
-                        <CheckCircle2 size={15} />
+                        <CheckCircle2
+                          size={15}
+                          className="transition-transform duration-200 group-hover:scale-125"
+                        />
                         Confirm change
                       </>
                     )}
