@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, MotionConfig } from "framer-motion";
@@ -19,34 +18,25 @@ import {
 /* -------------------------------------------------------------------------- */
 
 const images = {
-  // Your local images inside the public folder
+  // All images are local, inside the public folder
   felaOne: "/fela-1.jpg",
   felabrationFlyer: "/fela-2.png",
-  felaFour: "/fela-4.jpg",
-  felaFive: "/fela-5.jpg",
 
-  // Wikimedia Commons images
-  felaPortrait:
-    "https://commons.wikimedia.org/wiki/Special:FilePath/A_portrait_of_Fela_Kuti.jpg",
-
-  family:
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Family_Ransome_Kuti_c1940.jpg",
-
-  shrine:
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Fela_New_Shrine,_Lagos.jpg",
-
-  shrineTwo:
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Fela_New_Shrine,_Lagos_02.jpg",
-
-  shrineFront:
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Front_View_of_Fela_Shrine.jpg",
+  earlyYears: "/Early-Years.jpg",
+  funmilayo: "/Funmilayo-Ransome-Kuti.jpg",
+  lagosBaby: "/Lagos-Baby.jpg",
+  stateWithinState: "/State-within-a-State.jpg",
+  felaByDesign: "/Fela-by-Design.jpg",
+  stateVisit: "/State-vist.jpg",
+  felaOnTour: "/Fela-on-Tour.jpg",
+  felaInIlorin: "/Fela-in-Ilorin.jpg",
 };
 
 /* -------------------------------------------------------------------------- */
 /*  CHAPTER DATA                                                              */
 /* -------------------------------------------------------------------------- */
 
-const chapters = [
+const Section = [
   {
     number: "01",
     title: "Early Years",
@@ -58,7 +48,7 @@ const chapters = [
       "Early schooling and influences",
       "First steps into music",
     ],
-    image: images.family,
+    image: images.earlyYears,
     imageAlt: "The Ransome-Kuti family",
     imageCredit: "Ransome-Kuti family photograph",
     imageSource:
@@ -76,7 +66,7 @@ const chapters = [
       "Leadership among women",
       "A lasting influence on her son",
     ],
-    image: images.family,
+    image: images.funmilayo,
     imageAlt: "The Ransome-Kuti family",
     imageCredit: "Ransome-Kuti family photograph",
     imageSource:
@@ -94,7 +84,7 @@ const chapters = [
       "The sound of the city",
       "The Shrine as a meeting place",
     ],
-    image: images.shrine,
+    image: images.lagosBaby,
     imageAlt: "The New Afrika Shrine in Lagos",
     imageCredit: "New Afrika Shrine, Lagos",
     imageSource:
@@ -112,7 +102,7 @@ const chapters = [
       "The people who lived there",
       "A symbol of independence",
     ],
-    image: images.shrineTwo,
+    image: images.stateWithinState,
     imageAlt: "The New Afrika Shrine in Lagos",
     imageCredit: "New Afrika Shrine, Lagos",
     imageSource:
@@ -130,7 +120,7 @@ const chapters = [
       "Photography and fashion",
       "Artists who shaped his image",
     ],
-    image: images.felaFour,
+    image: images.felaByDesign,
     imageAlt: "Photograph of Fela Anikulapo-Kuti",
     imageCredit: "Photograph supplied for the exhibition",
     dark: false,
@@ -146,8 +136,8 @@ const chapters = [
       "Confrontations and arrests",
       "Speaking out against injustice",
     ],
-    image: null,
-    imageAlt: "",
+    image: images.stateVisit,
+    imageAlt: "State V. Fela",
     dark: true,
   },
   {
@@ -161,7 +151,7 @@ const chapters = [
       "Life on the road with the band",
       "New audiences for Afrobeat",
     ],
-    image: images.shrineFront,
+    image: images.felaOnTour,
     imageAlt: "Front view of the Afrika Shrine",
     imageCredit: "Front view of Fela Shrine",
     imageSource:
@@ -179,7 +169,7 @@ const chapters = [
       "Afrobeats and Afrobeat",
       "Legacy in art and activism",
     ],
-    image: images.felaFive,
+    image: images.felaOne,
     imageAlt: "Photograph of Fela Anikulapo-Kuti",
     imageCredit: "Photograph supplied for the exhibition",
     dark: true,
@@ -258,7 +248,7 @@ const goodToKnow = [
   {
     icon: Clock,
     title: "How long to allow",
-    text: "Plan for about two hours to move through all nine chapters at an easy pace.",
+    text: "Plan for about two hours to move through all nine Section at an easy pace.",
   },
   {
     icon: Users,
@@ -436,7 +426,7 @@ function Chapter({ chapter, index }) {
         </div>
       </motion.div>
 
-      {!dark && index !== chapters.length - 1 && (
+      {!dark && index !== Section.length - 1 && (
         <div className="mx-auto h-px max-w-7xl bg-neutral-200" />
       )}
     </section>
@@ -447,146 +437,146 @@ function Chapter({ chapter, index }) {
 /*  FELABRATION FEATURE                                                       */
 /* -------------------------------------------------------------------------- */
 
-function FelabrationFeature() {
-  const [failed, setFailed] = useState(false);
+// function FelabrationFeature() {
+//   const [failed, setFailed] = useState(false);
 
-  return (
-    <section className="overflow-hidden bg-[#f0eee8] px-6 py-20 md:px-12 md:py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-[1fr_0.9fr] md:gap-20">
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-        >
-          <span className="text-xs uppercase tracking-[0.3em] text-[#a47b43]">
-            A celebration of Fela's legacy
-          </span>
+//   return (
+//     <section className="overflow-hidden bg-[#f0eee8] px-6 py-20 md:px-12 md:py-28">
+//       <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-[1fr_0.9fr] md:gap-20">
+//         <motion.div
+//           variants={fadeUp}
+//           initial="hidden"
+//           whileInView="visible"
+//           viewport={{ once: true, amount: 0.2 }}
+//         >
+//           <span className="text-xs uppercase tracking-[0.3em] text-[#a47b43]">
+//             A celebration of Fela's legacy
+//           </span>
 
-          <h2 className="mt-5 font-serif text-5xl leading-[1.05] md:text-7xl">
-            Felabration
-            <br />
-            <span className="italic text-[#a47b43]">2026.</span>
-          </h2>
+//           <h2 className="mt-5 font-serif text-5xl leading-[1.05] md:text-7xl">
+//             Felabration
+//             <br />
+//             <span className="italic text-[#a47b43]">2026.</span>
+//           </h2>
 
-          <p className="mt-7 font-serif text-3xl italic text-neutral-600">
-            Who Are You?
-          </p>
+//           <p className="mt-7 font-serif text-3xl italic text-neutral-600">
+//             Who Are You?
+//           </p>
 
-          <p className="mt-6 max-w-lg text-base leading-8 text-neutral-600">
-            The spirit of Fela continues to inspire music, creativity,
-            identity and cultural expression. Discover the celebration
-            surrounding his legacy through Felabration 2026.
-          </p>
+//           <p className="mt-6 max-w-lg text-base leading-8 text-neutral-600">
+//             The spirit of Fela continues to inspire music, creativity,
+//             identity and cultural expression. Discover the celebration
+//             surrounding his legacy through Felabration 2026.
+//           </p>
 
-          <p className="mt-6 text-xs uppercase tracking-[0.2em] text-neutral-400">
-            Felabration 2026 · Who Are You?
-          </p>
-        </motion.div>
+//           <p className="mt-6 text-xs uppercase tracking-[0.2em] text-neutral-400">
+//             Felabration 2026 · Who Are You?
+//           </p>
+//         </motion.div>
 
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          className="relative"
-        >
-          {!failed ? (
-            <img
-              src={images.felabrationFlyer}
-              alt="Felabration 2026 — Who Are You? event flyer"
-              loading="lazy"
-              onError={() => setFailed(true)}
-              className="mx-auto max-h-[680px] w-full max-w-[520px] object-contain shadow-2xl"
-            />
-          ) : (
-            <div className="flex aspect-[3/4] items-center justify-center bg-neutral-900 p-10 text-center text-white">
-              <div>
-                <p className="text-xs uppercase tracking-[0.3em] text-[#d5ad73]">
-                  Felabration 2026
-                </p>
-                <p className="mt-6 font-serif text-5xl italic">
-                  Who Are You?
-                </p>
-              </div>
-            </div>
-          )}
-        </motion.div>
-      </div>
-    </section>
-  );
-}
+//         <motion.div
+//           variants={fadeUp}
+//           initial="hidden"
+//           whileInView="visible"
+//           viewport={{ once: true, amount: 0.2 }}
+//           className="relative"
+//         >
+//           {!failed ? (
+//             <img
+//               src={images.felabrationFlyer}
+//               alt="Felabration 2026 — Who Are You? event flyer"
+//               loading="lazy"
+//               onError={() => setFailed(true)}
+//               className="mx-auto max-h-[680px] w-full max-w-[520px] object-contain shadow-2xl"
+//             />
+//           ) : (
+//             <div className="flex aspect-[3/4] items-center justify-center bg-neutral-900 p-10 text-center text-white">
+//               <div>
+//                 <p className="text-xs uppercase tracking-[0.3em] text-[#d5ad73]">
+//                   Felabration 2026
+//                 </p>
+//                 <p className="mt-6 font-serif text-5xl italic">
+//                   Who Are You?
+//                 </p>
+//               </div>
+//             </div>
+//           )}
+//         </motion.div>
+//       </div>
+//     </section>
+//   );
+// }
 
 /* -------------------------------------------------------------------------- */
 /*  IMAGE CREDITS                                                             */
 /* -------------------------------------------------------------------------- */
 
-function ImageCredits() {
-  return (
-    <section className="bg-[#111] px-6 py-12 text-white/60 md:px-12">
-      <div className="mx-auto max-w-7xl">
-        <p className="text-xs uppercase tracking-[0.25em] text-[#d5ad73]">
-          Image acknowledgements
-        </p>
+// function ImageCredits() {
+//   return (
+//     <section className="bg-[#111] px-6 py-12 text-white/60 md:px-12">
+//       <div className="mx-auto max-w-7xl">
+//         <p className="text-xs uppercase tracking-[0.25em] text-[#d5ad73]">
+//           Image acknowledgements
+//         </p>
 
-        <p className="mt-4 max-w-3xl text-xs leading-7 text-white/50">
-          Selected archival images on this page are sourced from Wikimedia
-          Commons. Please consult each original file page for its licence
-          and attribution information. Locally supplied images and the
-          Felabration flyer should be credited according to their original
-          source and permission.
-        </p>
+//         <p className="mt-4 max-w-3xl text-xs leading-7 text-white/50">
+//           Selected archival images on this page are sourced from Wikimedia
+//           Commons. Please consult each original file page for its licence
+//           and attribution information. Locally supplied images and the
+//           Felabration flyer should be credited according to their original
+//           source and permission.
+//         </p>
 
-        <div className="mt-6 grid gap-4 text-xs sm:grid-cols-2 lg:grid-cols-3">
-          <a
-            href="https://commons.wikimedia.org/wiki/File:A_portrait_of_Fela_Kuti.jpg"
-            target="_blank"
-            rel="noreferrer"
-            className="underline decoration-white/20 underline-offset-4 transition hover:text-white"
-          >
-            Fela portrait artwork — AndeyWiki, CC0 1.0
-          </a>
+//         <div className="mt-6 grid gap-4 text-xs sm:grid-cols-2 lg:grid-cols-3">
+//           <a
+//             href="https://commons.wikimedia.org/wiki/File:A_portrait_of_Fela_Kuti.jpg"
+//             target="_blank"
+//             rel="noreferrer"
+//             className="underline decoration-white/20 underline-offset-4 transition hover:text-white"
+//           >
+//             Fela portrait artwork — AndeyWiki, CC0 1.0
+//           </a>
 
-          <a
-            href="https://commons.wikimedia.org/wiki/File:Family_Ransome_Kuti_c1940.jpg"
-            target="_blank"
-            rel="noreferrer"
-            className="underline decoration-white/20 underline-offset-4 transition hover:text-white"
-          >
-            Ransome-Kuti family photograph — public domain in Nigeria
-          </a>
+//           <a
+//             href="https://commons.wikimedia.org/wiki/File:Family_Ransome_Kuti_c1940.jpg"
+//             target="_blank"
+//             rel="noreferrer"
+//             className="underline decoration-white/20 underline-offset-4 transition hover:text-white"
+//           >
+//             Ransome-Kuti family photograph — public domain in Nigeria
+//           </a>
 
-          <a
-            href="https://commons.wikimedia.org/wiki/File:Fela_New_Shrine,_Lagos.jpg"
-            target="_blank"
-            rel="noreferrer"
-            className="underline decoration-white/20 underline-offset-4 transition hover:text-white"
-          >
-            New Afrika Shrine — Kaizenify, public domain
-          </a>
+//           <a
+//             href="https://commons.wikimedia.org/wiki/File:Fela_New_Shrine,_Lagos.jpg"
+//             target="_blank"
+//             rel="noreferrer"
+//             className="underline decoration-white/20 underline-offset-4 transition hover:text-white"
+//           >
+//             New Afrika Shrine — Kaizenify, public domain
+//           </a>
 
-          <a
-            href="https://commons.wikimedia.org/wiki/File:Fela_New_Shrine,_Lagos_02.jpg"
-            target="_blank"
-            rel="noreferrer"
-            className="underline decoration-white/20 underline-offset-4 transition hover:text-white"
-          >
-            New Afrika Shrine photograph 2 — Kaizenify, public domain
-          </a>
+//           <a
+//             href="https://commons.wikimedia.org/wiki/File:Fela_New_Shrine,_Lagos_02.jpg"
+//             target="_blank"
+//             rel="noreferrer"
+//             className="underline decoration-white/20 underline-offset-4 transition hover:text-white"
+//           >
+//             New Afrika Shrine photograph 2 — Kaizenify, public domain
+//           </a>
 
-          <a
-            href="https://commons.wikimedia.org/wiki/File:Front_View_of_Fela_Shrine.jpg"
-            target="_blank"
-            rel="noreferrer"
-            className="underline decoration-white/20 underline-offset-4 transition hover:text-white"
-          >
-            Front View of Fela Shrine — Kaizenify, public domain
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
+//           <a
+//             href="https://commons.wikimedia.org/wiki/File:Front_View_of_Fela_Shrine.jpg"
+//             target="_blank"
+//             rel="noreferrer"
+//             className="underline decoration-white/20 underline-offset-4 transition hover:text-white"
+//           >
+//             Front View of Fela Shrine — Kaizenify, public domain
+//           </a>
+//         </div>
+//       </div>
+//     </section>
+//   );
+// }
 
 /* -------------------------------------------------------------------------- */
 /*  PAGE                                                                      */
@@ -599,11 +589,11 @@ export default function Exhibition() {
         {/* HERO */}
         <section className="relative flex min-h-[85vh] items-end overflow-hidden bg-[#111]">
           <img
-            src={images.felaOne}
+            src={images.felaInIlorin}
             alt="Fela Anikulapo-Kuti"
             fetchPriority="high"
             onError={(event) => {
-              event.currentTarget.src = images.felaPortrait;
+              event.currentTarget.src = images.felaOne;
             }}
             className="absolute inset-0 h-full w-full object-cover object-center"
           />
@@ -627,18 +617,18 @@ export default function Exhibition() {
               </h1>
 
               <p className="mt-8 max-w-xl text-base leading-8 text-white/75 md:text-lg">
-                Nine chapters. One extraordinary life. Explore the story,
+                Nine Section. One extraordinary life. Explore the story,
                 music, struggles and legacy of one of Africa's most
                 influential cultural icons.
               </p>
 
               <div className="mt-10 flex flex-wrap items-center gap-4">
                 <a
-                  href="#chapters"
+                  href="#Section"
                   className="group inline-flex items-center gap-4 border border-white/50 px-6 py-4 text-xs uppercase tracking-[0.2em] !text-white transition hover:border-[#d5ad73] hover:bg-[#d5ad73] hover:!text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d5ad73]"
                 >
                   <span className="!text-white group-hover:!text-black">
-                    Explore the chapters
+                    Explore the Section
                   </span>
 
                   <ArrowDown
@@ -672,13 +662,13 @@ export default function Exhibition() {
               <p className="max-w-2xl text-lg leading-9 text-neutral-600">
                 Fela's story cannot be told through music alone. It is a
                 story of family, identity, creativity, courage, resistance
-                and influence. Through nine chapters, this retrospective
+                and influence. Through nine Section, this retrospective
                 invites visitors to encounter the many dimensions of his
                 remarkable life and the world he helped shape.
               </p>
 
               <p className="max-w-2xl text-base leading-8 text-neutral-500">
-                The chapters can be followed in order, from his earliest
+                The Section can be followed in order, from his earliest
                 years to his lasting legacy, or explored in any order you
                 like. Each one stands on its own and adds to the larger
                 picture.
@@ -688,7 +678,7 @@ export default function Exhibition() {
         </section>
 
         {/* TIMELINE */}
-        <section className="bg-[#faf9f6] px-6 py-20 md:px-12 md:py-24">
+        {/* <section className="bg-[#faf9f6] px-6 py-20 md:px-12 md:py-24">
           <div className="mx-auto max-w-7xl">
             <span className="text-xs uppercase tracking-[0.3em] text-[#a47b43]">
               A life in brief
@@ -712,11 +702,11 @@ export default function Exhibition() {
               ))}
             </ol>
           </div>
-        </section>
+        </section> */}
 
         {/* CHAPTER INDEX */}
         <section
-          id="chapters"
+          id="Section"
           className="scroll-mt-20 bg-[#f0eee8] px-6 md:px-12"
         >
           <div className="mx-auto max-w-7xl py-16 md:py-20">
@@ -725,7 +715,7 @@ export default function Exhibition() {
             </span>
 
             <h2 className="mt-4 font-serif text-5xl md:text-7xl">
-              Nine chapters.
+              Nine Section.
             </h2>
 
             <p className="mt-5 max-w-xl leading-8 text-neutral-500">
@@ -735,10 +725,10 @@ export default function Exhibition() {
             </p>
 
             <nav
-              aria-label="Exhibition chapters"
+              aria-label="Exhibition Section"
               className="mt-12 grid gap-px border border-neutral-300 bg-neutral-300 sm:grid-cols-2 lg:grid-cols-3"
             >
-              {chapters.map((chapter) => (
+              {Section.map((chapter) => (
                 <a
                   key={chapter.number}
                   href={`#chapter-${chapter.number}`}
@@ -764,8 +754,8 @@ export default function Exhibition() {
           </div>
         </section>
 
-        {/* ALL NINE CHAPTERS */}
-        {chapters.map((chapter, index) => (
+        {/* ALL NINE Section */}
+        {Section.map((chapter, index) => (
           <Chapter
             key={chapter.number}
             chapter={chapter}
@@ -774,10 +764,10 @@ export default function Exhibition() {
         ))}
 
         {/* FELABRATION 2026 FLYER FEATURE */}
-        <FelabrationFeature />
+        {/* <FelabrationFeature /> */}
 
         {/* GOOD TO KNOW */}
-        <section className="bg-[#f0eee8] px-6 py-20 md:px-12 md:py-24">
+        {/* <section className="bg-[#f0eee8] px-6 py-20 md:px-12 md:py-24">
           <div className="mx-auto max-w-7xl">
             <span className="text-xs uppercase tracking-[0.3em] text-[#a47b43]">
               Before you come
@@ -803,10 +793,10 @@ export default function Exhibition() {
               ))}
             </div>
           </div>
-        </section>
+        </section> */}
 
         {/* VISIT CTA */}
-        <section className="relative overflow-hidden bg-[#151515] px-6 py-24 text-white md:px-12 md:py-32">
+        {/* <section className="relative overflow-hidden bg-[#151515] px-6 py-24 text-white md:px-12 md:py-32">
           <div className="absolute -right-20 -top-24 h-96 w-96 rounded-full border border-white/10" />
           <div className="absolute -right-10 -top-14 h-72 w-72 rounded-full border border-white/10" />
 
@@ -856,10 +846,10 @@ export default function Exhibition() {
               ))}
             </div>
           </div>
-        </section>
+        </section> */}
 
         {/* IMAGE CREDITS */}
-        <ImageCredits />
+        {/* <ImageCredits /> */}
       </main>
     </MotionConfig>
   );

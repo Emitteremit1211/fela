@@ -78,15 +78,15 @@ const exhibitionDetails = [
   },
 ];
 
-const marqueeItems = [
-  "Afrobeat",
-  "Kalakuta Republic",
-  "The Afrika Shrine",
-  "Photography",
-  "Archival Film",
-  "Music & Sound",
-  "Legacy",
-];
+// const marqueeItems = [
+//   "Afrobeat",
+//   "Kalakuta Republic",
+//   "The Afrika Shrine",
+//   "Photography",
+//   "Archival Film",
+//   "Music & Sound",
+//   "Legacy",
+// ];
 
 const exhibitionThemes = [
   {
@@ -396,7 +396,7 @@ export default function Home() {
           </motion.div>
 
           {/* Location panel */}
-          <div className="hidden xl:block absolute bottom-24 right-10 border-l border-white/30 pl-6 text-white/80">
+          {/* <div className="hidden xl:block absolute bottom-24 right-10 border-l border-white/30 pl-6 text-white/80">
             <p className="text-[10px] uppercase tracking-[0.22em] text-white/55">
               Institute of Contemporary
               <br />
@@ -410,14 +410,14 @@ export default function Home() {
             <p className="text-xs mt-2 tracking-wide">
               26 Oct – 31 Dec 2026 · Free
             </p>
-          </div>
+          </div> */}
         </div>
 
         <div className="absolute bottom-0 left-0 right-0 z-30 h-px bg-white/20" />
       </section>
 
       {/* KEYWORD TICKER */}
-      <Marquee />
+      {/* <Marquee /> */}
 
       {/* EXHIBITION DETAILS */}
       <section className="bg-neutral-200 border-b border-neutral-400/60">
@@ -502,7 +502,7 @@ export default function Home() {
       </section>
 
       {/* WHAT TO DISCOVER */}
-      <section className={`bg-neutral-950 text-white ${sectionPad}`}>
+      {/* <section className={`bg-neutral-950 text-white ${sectionPad}`}>
         <div className={container}>
           <motion.div
             {...inView}
@@ -511,7 +511,7 @@ export default function Home() {
             <div>
               <Eyebrow tone="light">Inside the exhibition</Eyebrow>
               <h2 className="display-font text-5xl sm:text-6xl lg:text-7xl leading-none">
-                A life in many chapters.
+                A life in many Section.
               </h2>
             </div>
 
@@ -571,63 +571,12 @@ export default function Home() {
             </TextLink>
           </div>
         </div>
-      </section>
+      </section> */}
 
-      {/* TIMELINE */}
-      <section className={`bg-neutral-100 ${sectionPad}`}>
-        <div className={container}>
-          <motion.div {...inView} className="max-w-2xl mb-16 lg:mb-20">
-            <Eyebrow>A life in moments</Eyebrow>
-            <h2 className="display-font text-5xl sm:text-6xl lg:text-7xl leading-[0.98]">
-              The story,
-              <br />
-              <span className="italic">in time.</span>
-            </h2>
-          </motion.div>
-
-          <div className="relative max-w-5xl mx-auto">
-            {/* Centre line */}
-            <div className="absolute left-[7px] md:left-1/2 top-0 bottom-0 w-px bg-neutral-400/70" />
-
-            {timeline.map((item, i) => {
-              const left = i % 2 === 0;
-
-              return (
-                <motion.div
-                  key={item.year + item.title}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.6 }}
-                  className={`relative pl-10 md:pl-0 pb-12 last:pb-0 md:w-1/2 ${left ? "md:pr-14 md:text-right" : "md:ml-auto md:pl-14"
-                    }`}
-                >
-                  <span
-                    className={`absolute top-2 left-0 h-[15px] w-[15px] rounded-full border-2 border-amber-700 bg-neutral-100 ${left ? "md:left-auto md:-right-[8px]" : "md:-left-[8px]"
-                      }`}
-                  />
-
-                  <p className="display-font text-4xl sm:text-5xl text-amber-700 leading-none">
-                    {item.year}
-                  </p>
-                  <h3 className="mt-3 text-sm font-semibold uppercase tracking-[0.14em] text-neutral-900">
-                    {item.title}
-                  </h3>
-                  <p
-                    className={`mt-3 text-sm leading-7 text-neutral-600 ${left ? "md:ml-auto" : ""
-                      } max-w-md`}
-                  >
-                    {item.text}
-                  </p>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      
 
       {/* GALLERY PREVIEW */}
-      <section className={sectionPad}>
+      {/* <section className={sectionPad}>
         <div className={container}>
           <motion.div
             {...inView}
@@ -676,9 +625,9 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
-      {/* FELA AND ILORIN */}
+      {/* FELA AND ILORIN
       <section className={`${sectionPad} bg-neutral-200`}>
         <div className={container}>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
@@ -749,7 +698,7 @@ export default function Home() {
             </motion.div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* WHAT'S ON */}
       <section className={sectionPad}>
@@ -829,7 +778,7 @@ export default function Home() {
       </section>
 
       {/* VISIT CTA */}
-      <section className="bg-neutral-950 text-white py-20 sm:py-28">
+      {/* <section className="bg-neutral-950 text-white py-20 sm:py-28">
         <div className={container}>
           <motion.div {...inView} className="max-w-4xl mx-auto text-center">
             <p className="text-[10px] uppercase tracking-[0.26em] text-neutral-400 mb-7">
@@ -856,7 +805,7 @@ export default function Home() {
             </div>
           </motion.div>
 
-          {/* Visit info */}
+          Visit info
           <div className="mt-16 sm:mt-20 pt-10 border-t border-neutral-800 grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-0 text-center">
             <div className="sm:px-6">
               <p className="text-[10px] uppercase tracking-[0.2em] text-neutral-500">
@@ -890,10 +839,10 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* IMAGE CREDITS */}
-      <section className="bg-neutral-100 border-t border-neutral-300 py-10">
+      {/* <section className="bg-neutral-100 border-t border-neutral-300 py-10">
         <div className={container}>
           <p className="text-[10px] uppercase tracking-[0.22em] text-neutral-500 mb-4">
             Public-domain image credits
@@ -925,7 +874,7 @@ export default function Home() {
             The family photograph is listed as public domain in Nigeria. The Shrine photographs were released into the public domain by their photographer. The organisers should retain these source records as part of their image-rights documentation.
           </p>
         </div>
-      </section>
+      </section> */}
     </div>
   );
 }

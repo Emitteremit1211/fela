@@ -120,7 +120,7 @@ const essentials = [
   },
 ];
 
-const chapters = [
+const Section = [
   "Early Years",
   "Funmilayo Ransome-Kuti",
   "Lagos Baby",
@@ -976,80 +976,80 @@ function LocationSection() {
   );
 }
 
-function ScreeningSection() {
-  return (
-    <section className="bg-[#EAE6DF] px-6 py-24 sm:px-10 md:py-32 lg:px-16">
-      <div className="mx-auto grid max-w-[1280px] gap-14 lg:grid-cols-2 lg:items-center lg:gap-20">
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="relative min-h-[380px] overflow-hidden bg-neutral-950 sm:min-h-[480px]"
-        >
-          <ImageWithFallback
-            src="/fela-5.jpg"
-            fallback="https://commons.wikimedia.org/wiki/Special:FilePath/Fela_New_Shrine,_Lagos.jpg"
-            alt="Archival image connected to Fela's musical legacy"
-            className="absolute inset-0 h-full w-full object-cover opacity-65"
-          />
+// function ScreeningSection() {
+//   return (
+//     <section className="bg-[#EAE6DF] px-6 py-24 sm:px-10 md:py-32 lg:px-16">
+//       <div className="mx-auto grid max-w-[1280px] gap-14 lg:grid-cols-2 lg:items-center lg:gap-20">
+//         <motion.div
+//           initial={{ opacity: 0, x: -20 }}
+//           whileInView={{ opacity: 1, x: 0 }}
+//           viewport={{ once: true }}
+//           transition={{ duration: 0.8 }}
+//           className="relative min-h-[380px] overflow-hidden bg-neutral-950 sm:min-h-[480px]"
+//         >
+//           <ImageWithFallback
+//             src="/fela-5.jpg"
+//             fallback="https://commons.wikimedia.org/wiki/Special:FilePath/Fela_New_Shrine,_Lagos.jpg"
+//             alt="Archival image connected to Fela's musical legacy"
+//             className="absolute inset-0 h-full w-full object-cover opacity-65"
+//           />
 
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+//           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
 
-          <div className="absolute bottom-8 left-8 right-8">
-            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#D9B78D]">
-              Saturday screenings
-            </p>
-            <h3 className="display-font text-4xl text-white sm:text-5xl">
-              The story continues on screen.
-            </h3>
-          </div>
-        </motion.div>
+//           <div className="absolute bottom-8 left-8 right-8">
+//             <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#D9B78D]">
+//               Saturday screenings
+//             </p>
+//             <h3 className="display-font text-4xl text-white sm:text-5xl">
+//               The story continues on screen.
+//             </h3>
+//           </div>
+//         </motion.div>
 
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-        >
-          <SectionHeading
-            eyebrow="Film programme"
-            title="Experience Fela on screen."
-            description="Go beyond the exhibition displays with our scheduled film screenings, offering another way to engage with Fela's life, music and legacy."
-          />
+//         <motion.div
+//           variants={stagger}
+//           initial="hidden"
+//           whileInView="visible"
+//           viewport={{ once: true, amount: 0.2 }}
+//         >
+//           <SectionHeading
+//             eyebrow="Film programme"
+//             title="Experience Fela on screen."
+//             description="Go beyond the exhibition displays with our scheduled film screenings, offering another way to engage with Fela's life, music and legacy."
+//           />
 
-          <motion.div
-            variants={fadeUp}
-            className="mt-10 border-y border-neutral-300 py-7"
-          >
-            <div className="flex items-center gap-5">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-[#171717] text-[#D9B78D]">
-                <Film size={24} strokeWidth={1.4} />
-              </div>
+//           <motion.div
+//             variants={fadeUp}
+//             className="mt-10 border-y border-neutral-300 py-7"
+//           >
+//             <div className="flex items-center gap-5">
+//               <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-[#171717] text-[#D9B78D]">
+//                 <Film size={24} strokeWidth={1.4} />
+//               </div>
 
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-500">
-                  Every Saturday
-                </p>
-                <p className="display-font mt-1 text-3xl text-neutral-950">
-                  3:00 PM
-                </p>
-              </div>
-            </div>
-          </motion.div>
+//               <div>
+//                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-500">
+//                   Every Saturday
+//                 </p>
+//                 <p className="display-font mt-1 text-3xl text-neutral-950">
+//                   3:00 PM
+//                 </p>
+//               </div>
+//             </div>
+//           </motion.div>
 
-          <motion.p
-            variants={fadeUp}
-            className="mt-7 text-xs leading-7 text-neutral-600"
-          >
-            Film screenings take place every Saturday at 3 PM during the
-            exhibition period.
-          </motion.p>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
+//           <motion.p
+//             variants={fadeUp}
+//             className="mt-7 text-xs leading-7 text-neutral-600"
+//           >
+//             Film screenings take place every Saturday at 3 PM during the
+//             exhibition period.
+//           </motion.p>
+//         </motion.div>
+//       </div>
+//     </section>
+//   );
+// }
 
 function BeforeYouArrive() {
   const tips = [
@@ -1057,7 +1057,7 @@ function BeforeYouArrive() {
       icon: Clock3,
       title: "Give yourself time",
       description:
-        "Allow time to move through the exhibition and experience its different chapters at your own pace.",
+        "Allow time to move through the exhibition and experience its different Section at your own pace.",
     },
     {
       icon: Users,
@@ -1266,7 +1266,7 @@ export default function Visit() {
         <BookingSection />
         <LocationSection />
         {/* <ExperienceSection />? */}
-        <ScreeningSection />
+        {/* <ScreeningSection /> */}
         <BeforeYouArrive />
         <FAQSection />
         <FinalCTA />

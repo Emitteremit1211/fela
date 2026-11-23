@@ -16,6 +16,7 @@ import {
 
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import PartnersSection from "../components/PartnersSection";
 
 const phoneNumber = "0913 689 6548";
 const phoneLink = "tel:+2349136896548";
@@ -148,49 +149,49 @@ function PageHero() {
   );
 }
 
-function Introduction() {
-  return (
-    <section className="bg-[#F7F6F3] py-20 sm:py-24">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24 lg:px-12">
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          <SectionLabel>Get in Touch</SectionLabel>
+// function Introduction() {
+//   return (
+//     <section className="bg-[#F7F6F3] py-20 sm:py-24">
+//       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24 lg:px-12">
+//         <motion.div
+//           variants={fadeUp}
+//           initial="hidden"
+//           whileInView="visible"
+//           viewport={{ once: true }}
+//         >
+//           <SectionLabel>Get in Touch</SectionLabel>
 
-          <h2 className="font-serif text-4xl leading-[1.1] tracking-[-0.035em] text-neutral-950 sm:text-5xl">
-            We'd be glad
-            <span className="block italic">to hear from you.</span>
-          </h2>
-        </motion.div>
+//           <h2 className="font-serif text-4xl leading-[1.1] tracking-[-0.035em] text-neutral-950 sm:text-5xl">
+//             We'd be glad
+//             <span className="block italic">to hear from you.</span>
+//           </h2>
+//         </motion.div>
 
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="lg:pt-8"
-        >
-          <p className="text-base leading-8 text-neutral-600">
-            Whether you are interested in visiting the exhibition,
-            organising a school or group visit, covering the
-            retrospective or making a general enquiry, the exhibition
-            team is available to assist.
-          </p>
+//         <motion.div
+//           variants={fadeUp}
+//           initial="hidden"
+//           whileInView="visible"
+//           viewport={{ once: true }}
+//           className="lg:pt-8"
+//         >
+//           <p className="text-base leading-8 text-neutral-600">
+//             Whether you are interested in visiting the exhibition,
+//             organising a school or group visit, covering the
+//             retrospective or making a general enquiry, the exhibition
+//             team is available to assist.
+//           </p>
 
-          <p className="mt-5 text-sm leading-8 text-neutral-500">
-            You can reach the team by telephone or through our official
-            Instagram page. For specific enquiries, please mention
-            whether your message concerns a visit, school or group
-            booking, or press and media.
-          </p>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
+//           <p className="mt-5 text-sm leading-8 text-neutral-500">
+//             You can reach the team by telephone or through our official
+//             Instagram page. For specific enquiries, please mention
+//             whether your message concerns a visit, school or group
+//             booking, or press and media.
+//           </p>
+//         </motion.div>
+//       </div>
+//     </section>
+//   );
+// }
 
 const enquiryTypes = [
   {
@@ -631,17 +632,18 @@ export default function Contact() {
 
         <PageHero />
 
-        <Introduction />
+        {/* <Introduction /> */}
 
         <EnquirySection />
 
         <ContactInformation />
 
         <CreditsSection />
-
+        <PartnersSection />
         <FinalCTA />
 
         {/* <Footer /> */}
+
       </main>
     </MotionConfig>
   );

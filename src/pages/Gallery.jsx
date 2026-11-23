@@ -551,96 +551,96 @@ function GroupVisits() {
     "Organisations and institutions",
   ];
 
-  return (
-    <section className="bg-[#F5F4F1] py-20 md:py-28">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-10 lg:grid-cols-2 lg:items-center lg:gap-20">
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          <SectionLabel>Experience it together</SectionLabel>
+  // return (
+  //   <section className="bg-[#F5F4F1] py-20 md:py-28">
+  //     <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-10 lg:grid-cols-2 lg:items-center lg:gap-20">
+  //       <motion.div
+  //         variants={fadeUp}
+  //         initial="hidden"
+  //         whileInView="visible"
+  //         viewport={{ once: true }}
+  //       >
+  //         <SectionLabel>Experience it together</SectionLabel>
 
-          <h2 className="font-serif text-4xl leading-tight text-neutral-950 md:text-6xl">
-            The exhibition is
-            <br />
-            <span className="italic text-[#A77B45]">
-              better shared.
-            </span>
-          </h2>
+  //         <h2 className="font-serif text-4xl leading-tight text-neutral-950 md:text-6xl">
+  //           The exhibition is
+  //           <br />
+  //           <span className="italic text-[#A77B45]">
+  //             better shared.
+  //           </span>
+  //         </h2>
 
-          <p className="mt-7 max-w-lg text-sm leading-8 text-neutral-600">
-            The retrospective welcomes groups interested in
-            exploring Fela's life, music, cultural influence and
-            enduring legacy together.
-          </p>
+  //         <p className="mt-7 max-w-lg text-sm leading-8 text-neutral-600">
+  //           The retrospective welcomes groups interested in
+  //           exploring Fela's life, music, cultural influence and
+  //           enduring legacy together.
+  //         </p>
 
-          <p className="mt-4 max-w-lg text-sm leading-8 text-neutral-600">
-            Whether you are visiting with a school, an organisation,
-            friends or family, the exhibition offers an opportunity
-            to learn, reflect and experience the story together.
-          </p>
+  //         <p className="mt-4 max-w-lg text-sm leading-8 text-neutral-600">
+  //           Whether you are visiting with a school, an organisation,
+  //           friends or family, the exhibition offers an opportunity
+  //           to learn, reflect and experience the story together.
+  //         </p>
 
-          <Link
-            to="/visit"
-            className="mt-8 inline-flex min-h-12 items-center justify-center gap-3 bg-neutral-950 px-6 py-4 text-xs font-semibold uppercase tracking-[0.15em] !text-white transition-colors hover:bg-[#A77B45] hover:!text-white"
-          >
-            <span className="!text-white">
-              Book a group visit
-            </span>
-            <ArrowUpRight size={16} className="!text-white" />
-          </Link>
-        </motion.div>
+  //         <Link
+  //           to="/visit"
+  //           className="mt-8 inline-flex min-h-12 items-center justify-center gap-3 bg-neutral-950 px-6 py-4 text-xs font-semibold uppercase tracking-[0.15em] !text-white transition-colors hover:bg-[#A77B45] hover:!text-white"
+  //         >
+  //           <span className="!text-white">
+  //             Book a group visit
+  //           </span>
+  //           <ArrowUpRight size={16} className="!text-white" />
+  //         </Link>
+  //       </motion.div>
 
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="border border-neutral-200 bg-white p-7 md:p-10"
-        >
-          <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-full bg-[#F5F4F1] text-[#A77B45]">
-            <Users size={25} />
-          </div>
+  //       <motion.div
+  //         variants={fadeUp}
+  //         initial="hidden"
+  //         whileInView="visible"
+  //         viewport={{ once: true }}
+  //         className="border border-neutral-200 bg-white p-7 md:p-10"
+  //       >
+  //         <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-full bg-[#F5F4F1] text-[#A77B45]">
+  //           <Users size={25} />
+  //         </div>
 
-          <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#A77B45]">
-            Who can visit together?
-          </p>
+  //         <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#A77B45]">
+  //           Who can visit together?
+  //         </p>
 
-          <div className="space-y-5">
-            {visitorGroups.map((group, index) => (
-              <div
-                key={group}
-                className="flex items-center gap-4 border-b border-neutral-100 pb-5 last:border-0 last:pb-0"
-              >
-                <span className="font-serif text-lg text-[#A77B45]">
-                  0{index + 1}
-                </span>
+  //         <div className="space-y-5">
+  //           {visitorGroups.map((group, index) => (
+  //             <div
+  //               key={group}
+  //               className="flex items-center gap-4 border-b border-neutral-100 pb-5 last:border-0 last:pb-0"
+  //             >
+  //               <span className="font-serif text-lg text-[#A77B45]">
+  //                 0{index + 1}
+  //               </span>
 
-                <p className="text-sm text-neutral-700">
-                  {group}
-                </p>
-              </div>
-            ))}
-          </div>
+  //               <p className="text-sm text-neutral-700">
+  //                 {group}
+  //               </p>
+  //             </div>
+  //           ))}
+  //         </div>
 
-          <div className="mt-9 flex items-start gap-3 border-t border-neutral-200 pt-6">
-            <CalendarDays
-              size={18}
-              className="mt-0.5 shrink-0 text-[#A77B45]"
-            />
+  //         <div className="mt-9 flex items-start gap-3 border-t border-neutral-200 pt-6">
+  //           <CalendarDays
+  //             size={18}
+  //             className="mt-0.5 shrink-0 text-[#A77B45]"
+  //           />
 
-            <p className="text-xs leading-6 text-neutral-500">
-              Advance booking is available for both individual
-              visitors and groups. Please use the visit page to
-              make your booking.
-            </p>
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  );
+  //           <p className="text-xs leading-6 text-neutral-500">
+  //             Advance booking is available for both individual
+  //             visitors and groups. Please use the visit page to
+  //             make your booking.
+  //           </p>
+  //         </div>
+  //       </motion.div>
+  //     </div>
+  //   </section>
+  // );
 }
 
 /* --------------------------------------------------------------------------
@@ -709,7 +709,7 @@ export default function Gallery() {
       <main className="min-h-screen bg-white text-neutral-950">
         {/* EDITORIAL INTRODUCTION */}
 
-        <section className="relative overflow-hidden border-b border-neutral-200 bg-[#F8F7F5]">
+        {/* <section className="relative overflow-hidden border-b border-neutral-200 bg-[#F8F7F5]">
           <div className="mx-auto max-w-7xl px-5 pb-20 pt-24 md:px-10 md:pb-28 md:pt-32">
             <motion.div
               initial="hidden"
@@ -765,7 +765,7 @@ export default function Gallery() {
               </motion.div>
             </motion.div>
           </div>
-        </section>
+        </section> */}
 
         <GalleryCollection />
 

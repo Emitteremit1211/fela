@@ -182,48 +182,48 @@ function PageHero() {
   );
 }
 
-function Introduction() {
-  return (
-    <section className="bg-[#F7F6F3] py-20 sm:py-24">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24 lg:px-12">
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          <SectionLabel>Discover the Programme</SectionLabel>
+// function Introduction() {
+//   return (
+//     <section className="bg-[#F7F6F3] py-20 sm:py-24">
+//       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24 lg:px-12">
+//         <motion.div
+//           variants={fadeUp}
+//           initial="hidden"
+//           whileInView="visible"
+//           viewport={{ once: true }}
+//         >
+//           <SectionLabel>Discover the Programme</SectionLabel>
 
-          <h2 className="font-serif text-4xl leading-[1.1] tracking-[-0.035em] text-neutral-950 sm:text-5xl">
-            Every moment
-            <span className="block italic">has a story.</span>
-          </h2>
-        </motion.div>
+//           <h2 className="font-serif text-4xl leading-[1.1] tracking-[-0.035em] text-neutral-950 sm:text-5xl">
+//             Every moment
+//             <span className="block italic">has a story.</span>
+//           </h2>
+//         </motion.div>
 
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="lg:pt-8"
-        >
-          <p className="text-base leading-8 text-neutral-600">
-            The What's On page brings together the events, activities
-            and important updates surrounding Fela Anikulapo-Kuti:
-            A Retrospective.
-          </p>
+//         <motion.div
+//           variants={fadeUp}
+//           initial="hidden"
+//           whileInView="visible"
+//           viewport={{ once: true }}
+//           className="lg:pt-8"
+//         >
+//           <p className="text-base leading-8 text-neutral-600">
+//             The What's On page brings together the events, activities
+//             and important updates surrounding Fela Anikulapo-Kuti:
+//             A Retrospective.
+//           </p>
 
-          <p className="mt-5 text-sm leading-8 text-neutral-500">
-            Whether you are planning to attend an upcoming programme,
-            looking back at an event you enjoyed or checking for the
-            latest exhibition news, this is where you will find the
-            information you need.
-          </p>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
+//           <p className="mt-5 text-sm leading-8 text-neutral-500">
+//             Whether you are planning to attend an upcoming programme,
+//             looking back at an event you enjoyed or checking for the
+//             latest exhibition news, this is where you will find the
+//             information you need.
+//           </p>
+//         </motion.div>
+//       </div>
+//     </section>
+//   );
+// }
 
 function EventCard({ event, past = false }) {
   return (
@@ -877,7 +877,7 @@ export default function WhatsOn() {
       <main className="overflow-hidden bg-white text-neutral-950">
         <PageHero />
 
-        <Introduction />
+        {/* <Introduction /> */}
 
         <WhatsOnContent
           upcomingEvents={upcomingEvents}

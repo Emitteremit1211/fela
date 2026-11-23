@@ -78,19 +78,16 @@ export default function Navbar() {
           {/* Logo */}
           <Link
             to="/"
-            className="flex flex-col items-start xl:items-center leading-none min-w-0"
+            aria-label="Fela Anikulapo-Kuti: The Retrospective, home"
+            className="flex items-center xl:justify-center min-w-0"
           >
-            <span className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.24em] sm:tracking-[0.3em] text-neutral-600 truncate max-w-full">
-              Fela Anikulapo-Kuti
-            </span>
-            <span
-              className={`display-font mt-1.5 xl:mt-2 text-neutral-900 whitespace-nowrap transition-all duration-300 text-[20px] sm:text-[24px] ${
-                scrolled ? "xl:text-[24px]" : "xl:text-[30px]"
+            <img
+              src="/Fela-Logo.png"
+              alt="Fela Anikulapo-Kuti: The Retrospective"
+              className={`w-auto max-w-none object-contain transition-all duration-300 h-14 sm:h-16 scale-150 origin-left xl:origin-center xl:scale-[1.8] ${
+                scrolled ? "xl:h-16" : "xl:h-[88px]"
               }`}
-            >
-              The Retrospective
-            </span>
-            <span className="hidden xl:block mt-2.5 h-px w-10 bg-amber-700" />
+            />
           </Link>
 
           {/* Right links + CTA (xl+) */}
