@@ -1203,59 +1203,59 @@ function FAQSection() {
   );
 }
 
-function FinalCTA() {
-  return (
-    <section className="relative overflow-hidden bg-[#111111] px-6 py-28 text-white sm:px-10 md:py-36 lg:px-16">
-      <div className="absolute -right-20 -top-32 h-96 w-96 rounded-full border border-white/[0.06]" />
-      <div className="absolute -right-8 -top-20 h-72 w-72 rounded-full border border-white/[0.06]" />
+// function FinalCTA() {
+//   return (
+//     <section className="relative overflow-hidden bg-[#111111] px-6 py-28 text-white sm:px-10 md:py-36 lg:px-16">
+//       <div className="absolute -right-20 -top-32 h-96 w-96 rounded-full border border-white/[0.06]" />
+//       <div className="absolute -right-8 -top-20 h-72 w-72 rounded-full border border-white/[0.06]" />
 
-      <motion.div
-        initial={{ opacity: 0, y: 25 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        className="relative mx-auto max-w-[1280px] text-center"
-      >
-        <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#D9B78D]">
-          26 October – 31 December 2026
-        </p>
+//       <motion.div
+//         initial={{ opacity: 0, y: 25 }}
+//         whileInView={{ opacity: 1, y: 0 }}
+//         viewport={{ once: true }}
+//         transition={{ duration: 0.8 }}
+//         className="relative mx-auto max-w-[1280px] text-center"
+//       >
+//         <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#D9B78D]">
+//           26 October – 31 December 2026
+//         </p>
 
-        <h2 className="display-font mx-auto max-w-4xl text-5xl leading-[1.05] sm:text-6xl md:text-7xl">
-          Fela&apos;s story is waiting
-          <br />
-          <span className="italic text-[#D9B78D]">
-            to be experienced.
-          </span>
-        </h2>
+//         <h2 className="display-font mx-auto max-w-4xl text-5xl leading-[1.05] sm:text-6xl md:text-7xl">
+//           Fela&apos;s story is waiting
+//           <br />
+//           <span className="italic text-[#D9B78D]">
+//             to be experienced.
+//           </span>
+//         </h2>
 
-        <p className="mx-auto mt-7 max-w-xl text-sm leading-8 text-white/55">
-          Discover the music, the ideas, the resistance and the legacy.
-          We look forward to welcoming you.
-        </p>
+//         <p className="mx-auto mt-7 max-w-xl text-sm leading-8 text-white/55">
+//           Discover the music, the ideas, the resistance and the legacy.
+//           We look forward to welcoming you.
+//         </p>
 
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <Link
-            to="/exhibition"
-            className="inline-flex items-center gap-3 bg-white px-7 py-4 text-[10px] font-semibold uppercase tracking-[0.18em] !text-neutral-950 transition hover:bg-[#D9B78D] hover:!text-neutral-950"
-          >
-            <span className="!text-neutral-950">
-              Explore the exhibition
-            </span>
-            <ArrowRight size={15} className="!text-neutral-950" />
-          </Link>
+//         <div className="mt-10 flex flex-wrap justify-center gap-4">
+//           <Link
+//             to="/exhibition"
+//             className="inline-flex items-center gap-3 bg-white px-7 py-4 text-[10px] font-semibold uppercase tracking-[0.18em] !text-neutral-950 transition hover:bg-[#D9B78D] hover:!text-neutral-950"
+//           >
+//             <span className="!text-neutral-950">
+//               Explore the exhibition
+//             </span>
+//             <ArrowRight size={15} className="!text-neutral-950" />
+//           </Link>
 
-          <a
-            href="#booking"
-            className="inline-flex items-center gap-3 border border-white/30 px-7 py-4 text-[10px] font-semibold uppercase tracking-[0.18em] !text-white transition hover:border-white hover:bg-white/10 hover:!text-white"
-          >
-            <span className="!text-white">Book your visit</span>
-            <CalendarDays size={15} className="!text-white" />
-          </a>
-        </div>
-      </motion.div>
-    </section>
-  );
-}
+//           <a
+//             href="#booking"
+//             className="inline-flex items-center gap-3 border border-white/30 px-7 py-4 text-[10px] font-semibold uppercase tracking-[0.18em] !text-white transition hover:border-white hover:bg-white/10 hover:!text-white"
+//           >
+//             <span className="!text-white">Book your visit</span>
+//             <CalendarDays size={15} className="!text-white" />
+//           </a>
+//         </div>
+//       </motion.div>
+//     </section>
+//   );
+// }
 
 export default function Visit() {
   return (
@@ -1269,7 +1269,7 @@ export default function Visit() {
         {/* <ScreeningSection /> */}
         <BeforeYouArrive />
         <FAQSection />
-        <FinalCTA />
+        {/* <FinalCTA /> */}
       </main>
     </MotionConfig>
   );
