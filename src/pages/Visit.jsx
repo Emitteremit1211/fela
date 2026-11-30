@@ -1,4 +1,5 @@
 
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, MotionConfig } from "framer-motion";
@@ -190,8 +191,8 @@ function Hero() {
   return (
     <section className="relative isolate flex min-h-[680px] items-end overflow-hidden bg-neutral-950 text-white sm:min-h-[760px]">
       <ImageWithFallback
-        src="https://commons.wikimedia.org/wiki/File:Fela_New_Shrine,_Lagos.jpg"
-        fallback="https://commons.wikimedia.org/wiki/Special:FilePath/A_portrait_of_Fela_Kuti.jpg"
+        src="fela-5.jpg"
+        
         alt="Archival portrait of Fela Anikulapo-Kuti"
         className="absolute inset-0 h-full w-full object-cover object-center opacity-65"
       />
@@ -223,14 +224,14 @@ function Hero() {
             <span className="italic !text-[#D9B78D]">Visit.</span>
           </motion.h1>
 
-          <motion.p
+          {/* <motion.p
             variants={fadeUp}
             className="mt-8 max-w-xl text-sm leading-8 !text-white/75 sm:text-base"
           >
             Step into the world of Fela Anikulapo-Kuti. Discover the music,
             the movement, the stories and the enduring legacy of one of
             Africa&apos;s most influential cultural figures.
-          </motion.p>
+          </motion.p> */}
 
           <motion.div
             variants={fadeUp}
@@ -265,13 +266,36 @@ function Hero() {
     </section>
   );
 }
+function BeforeYouArrive() {
+  const tips = [
+    {
+      icon: Clock3,
+      title: "Give yourself time",
+      description:
+        "Allow time to move through the exhibition and experience its different Section at your own pace.",
+    },
+    {
+      icon: Users,
+      title: "Coming as a group?",
+      description:
+        "Groups are welcome! Please submit a booking request with your group details before your visit.",
+    },
+    {
+      icon: Camera,
+      title: "Photography",
+      description:
+        "Please check with the exhibition team at the venue for guidance on photography within the exhibition spaces.",
+    },
+    {
+      icon: Accessibility,
+      title: "Accessible venue",
+      description:
+        "The venue is accessible. If you require specific assistance during your visit, please contact the organisers ahead of time.",
+    },
+  ];
 
-function VisitDetails() {
   return (
-    <section
-      id="visit-details"
-      className="scroll-mt-24 bg-[#F5F4F1] px-6 py-24 sm:px-10 md:py-32 lg:px-16"
-    >
+    <section className="bg-white px-6 py-24 sm:px-10 md:py-32 lg:px-16">
       <div className="mx-auto max-w-[1280px]">
         <motion.div
           variants={stagger}
@@ -280,69 +304,118 @@ function VisitDetails() {
           viewport={{ once: true, amount: 0.2 }}
         >
           <SectionHeading
-            eyebrow="The essential details"
-            title="Everything you need to know."
-            description="Make the most of your time with us. Here are the important details to help you plan your visit to the retrospective."
+            eyebrow="A little preparation"
+            title="Before you arrive."
+            description="A few things to keep in mind as you prepare for your visit."
           />
 
-          <div className="mt-16 grid gap-px bg-neutral-300 sm:grid-cols-2 lg:grid-cols-4">
-            {essentials.map((item, index) => {
-              const Icon = item.icon;
+          <div className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            {tips.map((tip) => {
+              const Icon = tip.icon;
 
               return (
                 <motion.div
                   variants={fadeUp}
-                  key={item.label}
-                  className="min-h-[220px] bg-[#F5F4F1] p-7 sm:p-8"
+                  key={tip.title}
+                  className="border-t border-neutral-200 pt-7"
                 >
-                  <div className="mb-12 flex items-center justify-between">
-                    <Icon size={21} strokeWidth={1.4} />
-                    <span className="text-[10px] tracking-widest text-neutral-400">
-                      0{index + 1}
-                    </span>
+                  <div className="mb-8 flex h-11 w-11 items-center justify-center bg-[#F3F0EA] text-[#A87942]">
+                    <Icon size={20} strokeWidth={1.5} />
                   </div>
 
-                  <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-400">
-                    {item.label}
-                  </p>
+                  <h3 className="display-font text-2xl text-neutral-950">
+                    {tip.title}
+                  </h3>
 
-                  <p className="display-font text-2xl leading-snug text-neutral-900">
-                    {item.value}
+                  <p className="mt-4 text-xs leading-7 text-neutral-500">
+                    {tip.description}
                   </p>
                 </motion.div>
               );
             })}
           </div>
-
-          <motion.div
-            variants={fadeUp}
-            className="mt-8 flex flex-col gap-4 border border-[#D8D1C6] bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7"
-          >
-            <div className="flex items-start gap-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#F3F0EA] text-[#A87942]">
-                <Ticket size={19} />
-              </div>
-
-              <div>
-                <h3 className="display-font text-2xl text-neutral-950">
-                  Free admission for everyone.
-                </h3>
-                <p className="mt-2 text-sm leading-7 text-neutral-500">
-                  Both individual visitors and groups are welcome to submit
-                  a booking request. There is no admission fee.
-                </p>
-              </div>
-            </div>
-
-            <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A87942]">
-              Free admission
-            </span>
-          </motion.div>
         </motion.div>
       </div>
     </section>
   );
 }
+// function VisitDetails() {
+//   return (
+//     <section
+//       id="visit-details"
+//       className="scroll-mt-24 bg-[#F5F4F1] px-6 py-24 sm:px-10 md:py-32 lg:px-16"
+//     >
+//       <div className="mx-auto max-w-[1280px]">
+//         <motion.div
+//           variants={stagger}
+//           initial="hidden"
+//           whileInView="visible"
+//           viewport={{ once: true, amount: 0.2 }}
+//         >
+//           <SectionHeading
+//             eyebrow="The essential details"
+//             title="Everything you need to know."
+//             description="Make the most of your time with us. Here are the important details to help you plan your visit to the retrospective."
+//           />
+
+//           <div className="mt-16 grid gap-px bg-neutral-300 sm:grid-cols-2 lg:grid-cols-4">
+//             {essentials.map((item, index) => {
+//               const Icon = item.icon;
+
+//               return (
+//                 <motion.div
+//                   variants={fadeUp}
+//                   key={item.label}
+//                   className="min-h-[220px] bg-[#F5F4F1] p-7 sm:p-8"
+//                 >
+//                   <div className="mb-12 flex items-center justify-between">
+//                     <Icon size={21} strokeWidth={1.4} />
+//                     <span className="text-[10px] tracking-widest text-neutral-400">
+//                       0{index + 1}
+//                     </span>
+//                   </div>
+
+//                   <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-400">
+//                     {item.label}
+//                   </p>
+
+//                   <p className="display-font text-2xl leading-snug text-neutral-900">
+//                     {item.value}
+//                   </p>
+//                 </motion.div>
+//               );
+//             })}
+//           </div>
+
+//           <motion.div
+//             variants={fadeUp}
+//             className="mt-8 flex flex-col gap-4 border border-[#D8D1C6] bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7"
+//           >
+//             <div className="flex items-start gap-4">
+//               <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#F3F0EA] text-[#A87942]">
+//                 <Ticket size={19} />
+//               </div>
+
+//               <div>
+//                 <h3 className="display-font text-2xl text-neutral-950">
+//                   Free admission for everyone.
+//                 </h3>
+//                 <p className="mt-2 text-sm leading-7 text-neutral-500">
+//                   Both individual visitors and groups are welcome to submit
+//                   a booking request. There is no admission fee.
+//                 </p>
+//               </div>
+//             </div>
+
+//             <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A87942]">
+//               Free admission
+//             </span>
+//           </motion.div>
+//         </motion.div>
+//       </div>
+//     </section>
+//   );
+// }
 
 /* --------------------------------------------------------------------------
    BOOKING FORM — CONNECTED TO SUPABASE
@@ -1051,79 +1124,6 @@ function LocationSection() {
 //   );
 // }
 
-function BeforeYouArrive() {
-  const tips = [
-    {
-      icon: Clock3,
-      title: "Give yourself time",
-      description:
-        "Allow time to move through the exhibition and experience its different Section at your own pace.",
-    },
-    {
-      icon: Users,
-      title: "Coming as a group?",
-      description:
-        "Groups are welcome! Please submit a booking request with your group details before your visit.",
-    },
-    {
-      icon: Camera,
-      title: "Photography",
-      description:
-        "Please check with the exhibition team at the venue for guidance on photography within the exhibition spaces.",
-    },
-    {
-      icon: Accessibility,
-      title: "Accessible venue",
-      description:
-        "The venue is accessible. If you require specific assistance during your visit, please contact the organisers ahead of time.",
-    },
-  ];
-
-  return (
-    <section className="bg-white px-6 py-24 sm:px-10 md:py-32 lg:px-16">
-      <div className="mx-auto max-w-[1280px]">
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-        >
-          <SectionHeading
-            eyebrow="A little preparation"
-            title="Before you arrive."
-            description="A few things to keep in mind as you prepare for your visit."
-          />
-
-          <div className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {tips.map((tip) => {
-              const Icon = tip.icon;
-
-              return (
-                <motion.div
-                  variants={fadeUp}
-                  key={tip.title}
-                  className="border-t border-neutral-200 pt-7"
-                >
-                  <div className="mb-8 flex h-11 w-11 items-center justify-center bg-[#F3F0EA] text-[#A87942]">
-                    <Icon size={20} strokeWidth={1.5} />
-                  </div>
-
-                  <h3 className="display-font text-2xl text-neutral-950">
-                    {tip.title}
-                  </h3>
-
-                  <p className="mt-4 text-xs leading-7 text-neutral-500">
-                    {tip.description}
-                  </p>
-                </motion.div>
-              );
-            })}
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
 
 function FAQSection() {
   const [openIndex, setOpenIndex] = useState(0);
@@ -1262,12 +1262,12 @@ export default function Visit() {
     <MotionConfig reducedMotion="user">
       <main className="overflow-hidden bg-white text-neutral-900">
         <Hero />
-        <VisitDetails />
+        {/* <VisitDetails /> */}
+        <BeforeYouArrive />
         <BookingSection />
         <LocationSection />
         {/* <ExperienceSection />? */}
         {/* <ScreeningSection /> */}
-        <BeforeYouArrive />
         <FAQSection />
         {/* <FinalCTA /> */}
       </main>

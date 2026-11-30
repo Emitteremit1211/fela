@@ -101,7 +101,7 @@ export default function Footer() {
           </div>
 
           {/* Visit Information */}
-          <div className="min-w-0 lg:col-span-4">
+          {/* <div className="min-w-0 lg:col-span-4">
             <h3 className="mb-6 text-[10px] font-semibold uppercase tracking-[0.22em] text-neutral-500">
               Visit the Exhibition
             </h3>
@@ -136,11 +136,11 @@ export default function Footer() {
                 className="shrink-0 text-neutral-900 transition-colors duration-300 group-hover:text-white"
               />
             </Link>
-          </div>
+          </div> */}
         </div>
 
         {/* Exhibition Credits */}
-        <section className="mt-14 border-t border-neutral-400/60 pt-8 sm:mt-20">
+        {/* <section className="mt-14 border-t border-neutral-400/60 pt-8 sm:mt-20">
           <p className="mb-6 text-[10px] uppercase tracking-[0.22em] text-neutral-500">
             Exhibition Credits
           </p>
@@ -161,7 +161,7 @@ export default function Footer() {
               </div>
             ))}
           </div>
-        </section>
+        </section> */}
       </div>
 
       {/* Bottom Bar */}

@@ -98,7 +98,7 @@ function PageHero() {
     <section className="relative flex min-h-[560px] items-end overflow-hidden bg-[#101010] sm:min-h-[650px]">
       <div className="absolute inset-0">
         <img
-          src="/fela-3.jpg"
+          src="/fela-4.jpg"
           alt="Fela Anikulapo-Kuti retrospective"
           className="h-full w-full object-cover object-center opacity-45"
           onError={(e) => {
@@ -133,14 +133,14 @@ function PageHero() {
             <span className="block text-[#D0A36B]">On.</span>
           </motion.h1>
 
-          <motion.p
+          {/* <motion.p
             variants={fadeUp}
             className="mt-8 max-w-xl text-sm leading-8 text-white/65 sm:text-base"
           >
             Find out what's happening throughout the retrospective.
             Discover upcoming events, revisit past experiences and
             stay up to date with important exhibition announcements.
-          </motion.p>
+          </motion.p> */}
 
           <motion.div
             variants={fadeUp}
@@ -659,61 +659,61 @@ function ExhibitionInformation() {
   );
 }
 
-function FinalCTA() {
-  return (
-    <section className="bg-[#111111] px-5 py-24 sm:px-8 sm:py-28">
-      <motion.div
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        className="mx-auto max-w-4xl text-center"
-      >
-        <SectionLabel>Discover Fela's Legacy</SectionLabel>
+// function FinalCTA() {
+//   return (
+//     <section className="bg-[#111111] px-5 py-24 sm:px-8 sm:py-28">
+//       <motion.div
+//         variants={fadeUp}
+//         initial="hidden"
+//         whileInView="visible"
+//         viewport={{ once: true }}
+//         className="mx-auto max-w-4xl text-center"
+//       >
+//         <SectionLabel>Discover Fela's Legacy</SectionLabel>
 
-        <h2 className="font-serif text-4xl leading-tight tracking-[-0.035em] text-white sm:text-6xl">
-          Be part of the
-          <span className="block italic text-[#D0A36B]">
-            experience.
-          </span>
-        </h2>
+//         <h2 className="font-serif text-4xl leading-tight tracking-[-0.035em] text-white sm:text-6xl">
+//           Be part of the
+//           <span className="block italic text-[#D0A36B]">
+//             experience.
+//           </span>
+//         </h2>
 
-        <p className="mx-auto mt-6 max-w-xl text-sm leading-8 text-white/55">
-          Join us in celebrating the life, music and enduring influence
-          of Fela Anikulapo-Kuti.
-        </p>
+//         <p className="mx-auto mt-6 max-w-xl text-sm leading-8 text-white/55">
+//           Join us in celebrating the life, music and enduring influence
+//           of Fela Anikulapo-Kuti.
+//         </p>
 
-        <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link
-            to="/visit"
-            className="inline-flex min-h-12 items-center justify-center gap-3 px-7 py-4 text-[10px] font-semibold uppercase tracking-[0.15em] transition-colors hover:!bg-[#D0A36B]"
-            style={{
-              color: "#111111",
-              backgroundColor: "#ffffff",
-              textDecoration: "none",
-            }}
-          >
-            <span style={{ color: "inherit" }}>Book Your Visit</span>
-            <ArrowUpRight size={15} />
-          </Link>
+//         <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+//           <Link
+//             to="/visit"
+//             className="inline-flex min-h-12 items-center justify-center gap-3 px-7 py-4 text-[10px] font-semibold uppercase tracking-[0.15em] transition-colors hover:!bg-[#D0A36B]"
+//             style={{
+//               color: "#111111",
+//               backgroundColor: "#ffffff",
+//               textDecoration: "none",
+//             }}
+//           >
+//             <span style={{ color: "inherit" }}>Book Your Visit</span>
+//             <ArrowUpRight size={15} />
+//           </Link>
 
-          <Link
-            to="/exhibition"
-            className="inline-flex min-h-12 items-center justify-center gap-3 border border-white/30 px-7 py-4 text-[10px] font-semibold uppercase tracking-[0.15em] transition-colors hover:!bg-white"
-            style={{
-              color: "#ffffff",
-              backgroundColor: "transparent",
-              textDecoration: "none",
-            }}
-          >
-            <span style={{ color: "inherit" }}>Explore the Exhibition</span>
-            <ArrowRight size={15} />
-          </Link>
-        </div>
-      </motion.div>
-    </section>
-  );
-}
+//           <Link
+//             to="/exhibition"
+//             className="inline-flex min-h-12 items-center justify-center gap-3 border border-white/30 px-7 py-4 text-[10px] font-semibold uppercase tracking-[0.15em] transition-colors hover:!bg-white"
+//             style={{
+//               color: "#ffffff",
+//               backgroundColor: "transparent",
+//               textDecoration: "none",
+//             }}
+//           >
+//             <span style={{ color: "inherit" }}>Explore the Exhibition</span>
+//             <ArrowRight size={15} />
+//           </Link>
+//         </div>
+//       </motion.div>
+//     </section>
+//   );
+// }
 
 export default function WhatsOn() {
   const [events, setEvents] = useState([]);
@@ -890,7 +890,7 @@ export default function WhatsOn() {
 
         <ExhibitionInformation />
 
-        <FinalCTA />
+        {/* <FinalCTA /> */}
       </main>
     </MotionConfig>
   );

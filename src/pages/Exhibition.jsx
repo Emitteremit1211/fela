@@ -30,6 +30,7 @@ const images = {
   stateVisit: "/State-vist.jpg",
   felaOnTour: "/Fela-on-Tour.jpg",
   felaInIlorin: "/Fela-in-Ilorin.jpg",
+  fela: "/fela-1.jpg",
 };
 
 /* -------------------------------------------------------------------------- */
@@ -40,156 +41,112 @@ const Section = [
   {
     number: "01",
     title: "Early Years",
-    subtitle: "Before the music, there was a beginning.",
     story:
-      "Discover the early life of Fela Anikulapo-Kuti, from his childhood and family background to the experiences that helped shape the man and musician the world would come to know.",
-    themes: [
-      "Family and upbringing",
-      "Early schooling and influences",
-      "First steps into music",
-    ],
+      "Olufela Olusegun Oludotun Ransome-Kuti was born in 1938 in Abeokuta, into a family deeply connected to music, education, and social activism. His grandfather, Reverend Josiah Jesse Ransome-Kuti, was a pioneering composer of Yoruba Christian hymns, while his father, Reverend Israel Oludotun Ransome-Kuti, was a school principal and leader of the Nigeria Union of Teachers. His mother, Dr. Funmilayo Ransome-Kuti, was a prominent nationalist and women’s rights activist whose struggles against colonial rule and injustice, particularly through the Abeokuta Women’s Union, helped shape Fela’s early understanding of resistance and self-expression. Introduced to music at an early age, Fela began playing piano and engaging with Lagos’s highlife scene before leaving Nigeria in 1958 to study music at Trinity College of Music, London; he returned in 1963 with a strong foundation in jazz, trumpet performance, and musical arrangement.",
     image: images.earlyYears,
-    imageAlt: "The Ransome-Kuti family",
-    imageCredit: "Ransome-Kuti family photograph",
-    imageSource:
-      "https://commons.wikimedia.org/wiki/File:Family_Ransome_Kuti_c1940.jpg",
+    imageAlt: "Rev. I.O. Ransome-Kuti's children",
+    imageCredit:
+      "Image-Credit: Rev. I.O. Ransome-Kuti's children. Behind: Olikoye and Dolupo. Front: Fela. Beko on a stool, 1941.",
     dark: false,
   },
   {
     number: "02",
-    title: "Funmilayo Ransome-Kuti",
-    subtitle: "The woman whose courage left a mark.",
+    title: "Funmilayo Anikulapo-Kuti",
     story:
-      "Meet Funmilayo Ransome-Kuti, educator, activist and fearless campaigner. Explore the life of the woman whose convictions and courage formed an important part of Fela's story.",
-    themes: [
-      "Education and activism",
-      "Leadership among women",
-      "A lasting influence on her son",
-    ],
+      "Born in Abeokuta in 1900, Funmilayo Ransome-Kuti grew up in a family shaped by education, Christianity and public service. After studying in England and returning to Nigeria to teach, she became a leading advocate for women’s rights, organising through the Abeokuta Women’s Union to challenge unfair taxation, colonial rule and women’s exclusion from political decision-making. Her activism extended beyond Abeokuta into Nigeria’s nationalist movement and international campaigns for women’s rights, peace and independence, while also influencing her son Fela’s political consciousness and musical development. In 1977, during the military attack on Kalakuta Republic, she was thrown from an upper-floor window and sustained serious injuries, dying in April 1978; her legacy remains rooted in the women she mobilised and her fight for political and economic participation.",
     image: images.funmilayo,
-    imageAlt: "The Ransome-Kuti family",
-    imageCredit: "Ransome-Kuti family photograph",
-    imageSource:
-      "https://commons.wikimedia.org/wiki/File:Family_Ransome_Kuti_c1940.jpg",
+    imageAlt: "Funmilayo Ransome-Kuti, 1959",
+    imageCredit:
+      "Image-Credit: Matthew Faji. Funmilayo Ransome-Kuti, 1959. Baileys African History Archive / african.pictures",
     dark: true,
   },
   {
     number: "03",
     title: "Lagos Baby",
-    subtitle: "A city. A sound. A way of life.",
     story:
-      "Step into Lagos, the city that shaped Fela's world. Explore its restless energy, its people, its streets and the cultural atmosphere that became inseparable from his music.",
-    themes: [
-      "Streets, clubs and crowds",
-      "The sound of the city",
-      "The Shrine as a meeting place",
-    ],
+      "Lagos was central to Fela’s musical and political development, particularly during the years following independence in 1960, when rapid urban expansion, growing wealth and deep social inequalities shaped everyday life. His early musical influences included highlife musician Victor Olaiya and jazz, which informed Koola Lobitos, while his 1969 visit to the United States exposed him to Black liberation politics and contributed to the development of Afrobeat. Through the Afrika Shrine and Kalakuta Republic, Fela established spaces for performance, communal living and political expression, using music to address the realities of Lagos and challenge the Nigerian state. Photographs by Tola Odukoya, Ugochukwu Emebiriodo and Logor Oluwamuyiwa offer different views of the city, from Fela’s early years and the rhythms of public life to the everyday encounters, expressions and relationships that continue to shape Lagos.",
     image: images.lagosBaby,
-    imageAlt: "The New Afrika Shrine in Lagos",
-    imageCredit: "New Afrika Shrine, Lagos",
-    imageSource:
-      "https://commons.wikimedia.org/wiki/File:Fela_New_Shrine,_Lagos.jpg",
+    imageAlt: "No Food 4 Lazy Woman, 2026",
+    imageCredit:
+      "Image-Credit: Ugochukwu Emebiriodo. No Food 4 Lazy Woman, 2026. © Ugochukwu Emebiriodo",
     dark: false,
   },
   {
     number: "04",
     title: "State Within A State",
-    subtitle: "A world of his own.",
     story:
-      "Enter the story of Kalakuta Republic, Fela's home and self-declared independent community. Discover the people, ideas and events that made it a powerful symbol of freedom and resistance.",
-    themes: [
-      "Life inside Kalakuta",
-      "The people who lived there",
-      "A symbol of independence",
-    ],
+      "The Afrika Shrine and Kalakuta Republic were two connected spaces through which Fela expressed his political, spiritual and social ideas. The Shrine was a public space where Africa 70 performed several nights a week, combining music with yabis, Fela’s spoken political commentary on corruption, colonialism and Nigerian society, alongside Pan-African and Yoruba spiritual references. Kalakuta Republic, on the other hand, was his home, a communal space and the centre of his activities, housing a clinic, printing operation and the people who lived and worked around him, including his family, band members and the Queens. Together, both spaces formed what Fela called a state within a state, offering an alternative way of living and organising outside established structures while bringing him into repeated confrontation with the Nigerian authorities.",
     image: images.stateWithinState,
-    imageAlt: "The New Afrika Shrine in Lagos",
-    imageCredit: "New Afrika Shrine, Lagos",
-    imageSource:
-      "https://commons.wikimedia.org/wiki/File:Fela_New_Shrine,_Lagos_02.jpg",
+    imageAlt: "Fela’s Queens",
+    imageCredit: "Image-Credit: Bernard Matussière. Fela’s Queens. © Bernard Matussière",
     dark: true,
   },
   {
     number: "05",
     title: "Fela by Design",
-    subtitle: "The art behind the icon.",
     story:
-      "Explore the striking visual identity surrounding Fela. From album covers and photography to clothing and creative collaborations, discover how art helped communicate the spirit of his music.",
-    themes: [
-      "Album cover art",
-      "Photography and fashion",
-      "Artists who shaped his image",
-    ],
+      "Fela’s identity extended beyond music into his clothing, performances and album covers, with artists such as Lemi Ghariokwu using illustration, typography and satire to translate his ideas into visual form. Photographs by Rico D’Rozario document Fela and the Kalakuta Queens during their European performances, capturing the dress, movement and collective presence that shaped his stage identity. Artists such as Weyinmi Atigbi, whose encounters with Fela at the University of Ife influenced his later works, and Williams Chechet, whose work was commissioned for this exhibition, offer different interpretations of his image through painting, pattern and digital composition. Together, these works show how photography, illustration and contemporary art have continued to shape and reinterpret Fela’s visual identity across generations.",
     image: images.felaByDesign,
-    imageAlt: "Photograph of Fela Anikulapo-Kuti",
-    imageCredit: "Photograph supplied for the exhibition",
+    imageAlt: "When the Fists Become Flowers, 2026",
+    imageCredit:
+      "Image-Credit: Williams Chechet. When the Fists Become Flowers, 2026. © Williams Chechet / Courtesy of June Creative Art Advisory (JCAA) for Fela Anikulapo-Kuti: A Retrospective.",
     dark: false,
   },
   {
     number: "06",
     title: "State V. Fela",
-    subtitle: "When music became an act of defiance.",
     story:
-      "Follow Fela's turbulent relationship with the state. Through confrontation, arrests and resistance, discover the story of an artist who refused to remain silent in the face of injustice.",
-    themes: [
-      "Songs as protest",
-      "Confrontations and arrests",
-      "Speaking out against injustice",
-    ],
+      "By the early 1970s, political criticism had become central to Fela’s music, as he adopted the name Anikulapo and used songs such as Why Black Man Dey Suffer, Black Man’s Cry and Zombie to challenge colonial legacies, corruption and military authority. His outspoken criticism, expressed through his music, interviews and yabis, brought repeated arrests, detentions and police and military raids, turning Kalakuta Republic into a direct challenge to the Nigerian state. In February 1977, following the popularity of Zombie, soldiers attacked and burned Kalakuta, assaulting residents and throwing his mother, Funmilayo Anikulapo-Kuti, from an upper-floor window, leaving her seriously injured. The attack intensified Fela’s opposition to the government, and the destruction, injuries and losses became subjects of his subsequent songs, through which he continued to confront state violence and demand accountability.",
     image: images.stateVisit,
-    imageAlt: "State V. Fela",
+    imageAlt: "Fela injured and performing on stage following a police raid, 1974",
+    imageCredit:
+      "Image-Credit: Fela injured and performing on stage following a police raid on his home, November 1974. Punch Newspaper Archive",
     dark: true,
   },
   {
     number: "07",
     title: "Fela on Tour",
-    subtitle: "Taking Afrobeat to the world.",
     story:
-      "Travel through Fela's performances and international journeys. Experience how his music crossed borders, reached new audiences and carried the sound and message of Afrobeat across the world.",
-    themes: [
-      "Stages around the world",
-      "Life on the road with the band",
-      "New audiences for Afrobeat",
-    ],
+      "Touring took Fela’s music beyond Lagos, connecting audiences across Nigeria and internationally, with performances in Kwara, Kaduna, Kano and Plateau, including a show at the Niger Hotel in Ilorin on 30 August 1971. Photographs by Bernard Matussière, Rico D’Rozario and David Corio document his performances across Paris, London, Brussels and Amsterdam, capturing Fela alongside his musicians, dancers and the Kalakuta Queens. Beyond the stage, touring also created opportunities for cultural exchange and new relationships, as seen in Andy Warhol’s photographs of Fela with Keith Haring, Grace Jones, Jean-Michel Basquiat and others at Mr. Chow in New York in June 1986. Together, these photographs trace the growth of Fela’s international audience and the connections his music established across music, performance and visual art.",
     image: images.felaOnTour,
-    imageAlt: "Front view of the Afrika Shrine",
-    imageCredit: "Front view of Fela Shrine",
-    imageSource:
-      "https://commons.wikimedia.org/wiki/File:Front_View_of_Fela_Shrine.jpg",
+    imageAlt:
+      "Keith Haring, Grace Jones, Fela Kuti, Jean-Michel Basquiat, and Friends at Mr. Chow, New York, 1986",
+    imageCredit:
+      "Image-Credit: Andy Warhol (American, 1928–1987). Keith Haring, Grace Jones, Fela Kuti, Jean-Michel Basquiat, and Friends at Mr. Chow, New York, 1986. Image and artwork reproduced © 2026 courtesy The Andy Warhol Foundation for the Visual Arts, Inc. / Licensed by Artists Rights Society (ARS), New York",
     dark: false,
   },
   {
     number: "08",
     title: "Fela Lives",
-    subtitle: "The music never stopped.",
     story:
-      "Fela's influence continues to move through music, art, culture and activism. Discover how his ideas and sound continue to inspire new generations around the world.",
-    themes: [
-      "A new generation of artists",
-      "Afrobeats and Afrobeat",
-      "Legacy in art and activism",
-    ],
+      "Fela Anikulapo-Kuti died on 2 August 1997 at the age of 58, but his funeral, which brought thousands into the streets of Lagos, marked the beginning of a continuing legacy, captured in his son Seun’s declaration: “F-E-L-A, For Ever Lives Africa.” Through his sons, Femi and Seun, Afrobeat has continued across generations, while photographs, family documents and tributes place his legacy within a longer history of the Ransome-Kuti family. Beyond the family, institutions and events such as the New Afrika Shrine and Felabration, alongside books, films, music and international recognition, continue to celebrate and engage with his work. Through photographs, archival documents and audiovisual materials, this section explores how Fela’s music, ideas and challenges to power continue to reach new audiences and inspire new creative expressions.",
     image: images.felaOne,
-    imageAlt: "Photograph of Fela Anikulapo-Kuti",
-    imageCredit: "Photograph supplied for the exhibition",
+    imageAlt: "Fela’s Obituary, 1997",
+    imageCredit:
+      "Image-Credit: Weyinmi Atigbi. Fela’s Obituary, 1997. The Young Art Crafts Foundation",
     dark: true,
   },
   {
     number: "09",
     title: "Merch",
-    subtitle: "Take a piece of the experience home.",
     story:
       "Explore exhibition merchandise inspired by Fela's life, music and enduring legacy. A final opportunity to carry a reminder of the experience beyond the exhibition.",
-    themes: [
-      "Prints and posters",
-      "Clothing and accessories",
-      "Books and music",
-    ],
     image: null,
     imageAlt: "",
     dark: false,
   },
 ];
+
+/* -------------------------------------------------------------------------- */
+/*  HIGHLIGHT                                                                 */
+/* -------------------------------------------------------------------------- */
+
+const highlight = {
+  label: "Highlight",
+  title: "Afro Beat Tour of Northern States, 1971",
+  source: "National Library, Lagos",
+  text: "In August and September 1971, Fela Ransome-Kuti and his Africa ‘70 travelled on an extensive tour across Nigeria. The tour schedule took the band from Lagos through cities including Kwara, Zaria, Kaduna, Kano, Ibadan, Jos, Enugu, Calabar, Port Harcourt and Benin. Published in the New Nigerian, these pages document the scale of Fela’s growing national presence, introducing the band members who made up Africa ‘70 and showing the band both performing and preparing for the journey. The tour reflects an important period in Fela’s career, when Afrobeat was reaching audiences well beyond Lagos and establishing a following across different parts of the country.",
+};
 
 /* -------------------------------------------------------------------------- */
 /*  TIMELINE                                                                  */
@@ -287,54 +244,64 @@ function ChapterVisual({ chapter }) {
 
   if (chapter.image && !failed) {
     return (
-      <div className="group relative aspect-[5/4] overflow-hidden bg-neutral-300">
-        <img
-          src={chapter.image}
-          alt={chapter.imageAlt}
-          loading="lazy"
-          onError={() => setFailed(true)}
-          className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-        />
+      <figure>
+        <div className="group relative aspect-[5/4] overflow-hidden bg-neutral-300">
+          <img
+            src={chapter.image}
+            alt={chapter.imageAlt}
+            loading="lazy"
+            onError={() => setFailed(true)}
+            className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+          />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
-        <span className="absolute bottom-5 left-5 text-xs uppercase tracking-[0.25em] text-white">
-          Chapter {chapter.number}
-        </span>
+          <span className="absolute bottom-5 left-5 text-xs uppercase tracking-[0.25em] text-white">
+            Chapter {chapter.number}
+          </span>
+        </div>
 
         {chapter.imageCredit && (
-          <span className="absolute bottom-5 right-5 max-w-[55%] text-right text-[10px] text-white/80">
+          <figcaption
+            className={`mt-3 text-xs leading-5 ${
+              chapter.dark ? "text-neutral-400" : "text-neutral-500"
+            }`}
+          >
             {chapter.imageCredit}
-          </span>
+          </figcaption>
         )}
-      </div>
+      </figure>
     );
   }
 
   return (
     <div
-      className={`relative flex aspect-[5/4] items-end overflow-hidden p-8 md:p-12 ${chapter.dark ? "bg-neutral-800" : "bg-[#e9e6df]"
-        }`}
+      className={`relative flex aspect-[5/4] items-end overflow-hidden p-8 md:p-12 ${
+        chapter.dark ? "bg-neutral-800" : "bg-[#e9e6df]"
+      }`}
     >
       <span
         aria-hidden="true"
-        className={`absolute -right-4 -top-16 select-none font-serif text-[15rem] leading-none opacity-[0.07] md:text-[19rem] ${chapter.dark ? "!text-white" : "!text-black"
-          }`}
+        className={`absolute -right-4 -top-16 select-none font-serif text-[15rem] leading-none opacity-[0.07] md:text-[19rem] ${
+          chapter.dark ? "!text-white" : "!text-black"
+        }`}
       >
         {chapter.number}
       </span>
 
       <div className="relative z-10">
         <span
-          className={`text-xs uppercase tracking-[0.3em] ${chapter.dark ? "!text-[#d5ad73]" : "!text-neutral-500"
-            }`}
+          className={`text-xs uppercase tracking-[0.3em] ${
+            chapter.dark ? "!text-[#d5ad73]" : "!text-neutral-500"
+          }`}
         >
           Inside the exhibition
         </span>
 
         <p
-          className={`mt-4 max-w-sm font-serif text-4xl leading-tight md:text-5xl ${chapter.dark ? "!text-white" : "!text-neutral-800"
-            }`}
+          className={`mt-4 max-w-sm font-serif text-4xl leading-tight md:text-5xl ${
+            chapter.dark ? "!text-white" : "!text-neutral-800"
+          }`}
         >
           {chapter.title}
         </p>
@@ -354,17 +321,16 @@ function Chapter({ chapter, index }) {
   return (
     <section
       id={`chapter-${chapter.number}`}
-      className={`scroll-mt-20 px-6 md:px-12 ${dark
-          ? "bg-[#151515] text-white"
-          : "bg-[#faf9f6] text-neutral-900"
-        }`}
+      className={`scroll-mt-20 px-6 md:px-12 ${
+        dark ? "bg-[#151515] text-white" : "bg-[#faf9f6] text-neutral-900"
+      }`}
     >
       <motion.div
         variants={fadeUp}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.15 }}
-        className="mx-auto grid max-w-7xl items-center gap-10 py-20 md:grid-cols-2 md:gap-16 md:py-28"
+        className="mx-auto grid max-w-7xl items-start gap-10 py-20 md:grid-cols-2 md:gap-16 md:py-28"
       >
         <div className={reverse ? "md:order-2" : ""}>
           <ChapterVisual chapter={chapter} />
@@ -372,8 +338,9 @@ function Chapter({ chapter, index }) {
 
         <div className={reverse ? "md:order-1" : ""}>
           <span
-            className={`text-sm tracking-[0.25em] ${dark ? "text-[#d5ad73]" : "text-[#a47b43]"
-              }`}
+            className={`text-sm tracking-[0.25em] ${
+              dark ? "text-[#d5ad73]" : "text-[#a47b43]"
+            }`}
           >
             CHAPTER {chapter.number}
           </span>
@@ -382,53 +349,97 @@ function Chapter({ chapter, index }) {
             {chapter.title}
           </h2>
 
-          <p
-            className={`mt-6 font-serif text-2xl italic ${dark ? "text-neutral-300" : "text-neutral-500"
+          {chapter.subtitle && (
+            <p
+              className={`mt-6 font-serif text-2xl italic ${
+                dark ? "text-neutral-300" : "text-neutral-500"
               }`}
-          >
-            {chapter.subtitle}
-          </p>
+            >
+              {chapter.subtitle}
+            </p>
+          )}
 
           <p
-            className={`mt-6 max-w-lg text-base leading-8 ${dark ? "text-neutral-300" : "text-neutral-600"
-              }`}
+            className={`mt-6 max-w-xl text-base leading-8 ${
+              dark ? "text-neutral-300" : "text-neutral-600"
+            }`}
           >
             {chapter.story}
           </p>
 
-          <div
-            className={`mt-9 max-w-lg border-t pt-6 ${dark ? "border-white/15" : "border-neutral-200"
+          {chapter.themes && (
+            <div
+              className={`mt-9 max-w-lg border-t pt-6 ${
+                dark ? "border-white/15" : "border-neutral-200"
               }`}
-          >
-            <p
-              className={`text-xs uppercase tracking-[0.25em] ${dark ? "text-neutral-500" : "text-neutral-400"
-                }`}
             >
-              In this chapter
-            </p>
+              <p
+                className={`text-xs uppercase tracking-[0.25em] ${
+                  dark ? "text-neutral-500" : "text-neutral-400"
+                }`}
+              >
+                In this chapter
+              </p>
 
-            <ul className="mt-4 space-y-3">
-              {chapter.themes.map((theme) => (
-                <li
-                  key={theme}
-                  className={`flex items-start gap-3 text-sm leading-6 ${dark ? "text-neutral-300" : "text-neutral-600"
+              <ul className="mt-4 space-y-3">
+                {chapter.themes.map((theme) => (
+                  <li
+                    key={theme}
+                    className={`flex items-start gap-3 text-sm leading-6 ${
+                      dark ? "text-neutral-300" : "text-neutral-600"
                     }`}
-                >
-                  <span
-                    className={`mt-2.5 h-px w-5 shrink-0 ${dark ? "bg-[#d5ad73]" : "bg-[#a47b43]"
+                  >
+                    <span
+                      className={`mt-2.5 h-px w-5 shrink-0 ${
+                        dark ? "bg-[#d5ad73]" : "bg-[#a47b43]"
                       }`}
-                  />
-                  {theme}
-                </li>
-              ))}
-            </ul>
-          </div>
+                    />
+                    {theme}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </motion.div>
 
       {!dark && index !== Section.length - 1 && (
         <div className="mx-auto h-px max-w-7xl bg-neutral-200" />
       )}
+    </section>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*  HIGHLIGHT SECTION                                                         */
+/* -------------------------------------------------------------------------- */
+
+function Highlight() {
+  return (
+    <section className="bg-[#f0eee8] px-6 py-20 md:px-12 md:py-28">
+      <motion.div
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        className="mx-auto max-w-4xl"
+      >
+        <span className="text-xs uppercase tracking-[0.3em] text-[#a47b43]">
+          {highlight.label}
+        </span>
+
+        <h2 className="mt-5 font-serif text-4xl leading-tight md:text-5xl">
+          {highlight.title}
+        </h2>
+
+        <p className="mt-3 text-sm italic text-neutral-500">
+          {highlight.source}
+        </p>
+
+        <p className="mt-8 text-base leading-8 text-neutral-600">
+          {highlight.text}
+        </p>
+      </motion.div>
     </section>
   );
 }
@@ -589,7 +600,7 @@ export default function Exhibition() {
         {/* HERO */}
         <section className="relative flex min-h-[85vh] items-end overflow-hidden bg-[#111]">
           <img
-            src={images.felaInIlorin}
+            src={images.fela}
             alt="Fela Anikulapo-Kuti"
             fetchPriority="high"
             onError={(event) => {
@@ -601,11 +612,7 @@ export default function Exhibition() {
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/15" />
 
           <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-16 pt-40 md:px-12 md:pb-24">
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              variants={fadeUp}
-            >
+            <motion.div initial="hidden" animate="visible" variants={fadeUp}>
               <p className="mb-6 text-xs uppercase tracking-[0.35em] text-[#e0bd8b]">
                 Fela Anikulapo-Kuti · A Retrospective
               </p>
@@ -616,11 +623,11 @@ export default function Exhibition() {
                 Exhibition<span className="text-[#d5ad73]">.</span>
               </h1>
 
-              <p className="mt-8 max-w-xl text-base leading-8 text-white/75 md:text-lg">
+              {/* <p className="mt-8 max-w-xl text-base leading-8 text-white/75 md:text-lg">
                 Nine Section. One extraordinary life. Explore the story,
                 music, struggles and legacy of one of Africa's most
                 influential cultural icons.
-              </p>
+              </p> */}
 
               <div className="mt-10 flex flex-wrap items-center gap-4">
                 <a
@@ -756,12 +763,11 @@ export default function Exhibition() {
 
         {/* ALL NINE Section */}
         {Section.map((chapter, index) => (
-          <Chapter
-            key={chapter.number}
-            chapter={chapter}
-            index={index}
-          />
+          <Chapter key={chapter.number} chapter={chapter} index={index} />
         ))}
+
+        {/* HIGHLIGHT */}
+        <Highlight />
 
         {/* FELABRATION 2026 FLYER FEATURE */}
         {/* <FelabrationFeature /> */}

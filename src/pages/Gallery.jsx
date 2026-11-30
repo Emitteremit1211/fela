@@ -647,57 +647,57 @@ function GroupVisits() {
    CLOSING SECTION
 --------------------------------------------------------------------------- */
 
-function GalleryClosing() {
-  return (
-    <section className="relative overflow-hidden bg-[#111111] py-20 text-white md:py-28">
-      <div className="pointer-events-none absolute -right-20 -top-32 h-96 w-96 rounded-full border border-white/5" />
-      <div className="pointer-events-none absolute -right-8 -top-20 h-72 w-72 rounded-full border border-white/5" />
+// function GalleryClosing() {
+//   return (
+//     <section className="relative overflow-hidden bg-[#111111] py-20 text-white md:py-28">
+//       <div className="pointer-events-none absolute -right-20 -top-32 h-96 w-96 rounded-full border border-white/5" />
+//       <div className="pointer-events-none absolute -right-8 -top-20 h-72 w-72 rounded-full border border-white/5" />
 
-      <div className="relative mx-auto max-w-5xl px-5 text-center md:px-10">
-        <SectionLabel light>Continue exploring</SectionLabel>
+//       <div className="relative mx-auto max-w-5xl px-5 text-center md:px-10">
+//         <SectionLabel light>Continue exploring</SectionLabel>
 
-        <h2 className="font-serif text-4xl leading-tight text-white md:text-6xl">
-          There is more to
-          <br />
-          <span className="italic text-[#D0A36B]">
-            discover.
-          </span>
-        </h2>
+//         <h2 className="font-serif text-4xl leading-tight text-white md:text-6xl">
+//           There is more to
+//           <br />
+//           <span className="italic text-[#D0A36B]">
+//             discover.
+//           </span>
+//         </h2>
 
-        <p className="mx-auto mt-6 max-w-xl text-sm leading-8 text-white/60">
-          Explore the story behind the photographs and discover
-          the life, music, ideas and legacy of Fela Anikulapo-Kuti.
-        </p>
+//         <p className="mx-auto mt-6 max-w-xl text-sm leading-8 text-white/60">
+//           Explore the story behind the photographs and discover
+//           the life, music, ideas and legacy of Fela Anikulapo-Kuti.
+//         </p>
 
-        <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link
-            to="/exhibition"
-            className="inline-flex min-h-12 items-center justify-center gap-3 bg-white px-7 py-4 text-xs font-semibold uppercase tracking-[0.15em] !text-black transition-colors hover:bg-[#D0A36B] hover:!text-neutral-950"
-          >
-            <span className="!text-black">
-              Explore the exhibition
-            </span>
-            <ArrowUpRight size={16} className="!text-black" />
-          </Link>
+//         <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+//           <Link
+//             to="/exhibition"
+//             className="inline-flex min-h-12 items-center justify-center gap-3 bg-white px-7 py-4 text-xs font-semibold uppercase tracking-[0.15em] !text-black transition-colors hover:bg-[#D0A36B] hover:!text-neutral-950"
+//           >
+//             <span className="!text-black">
+//               Explore the exhibition
+//             </span>
+//             <ArrowUpRight size={16} className="!text-black" />
+//           </Link>
 
-          <Link
-            to="/visit"
-            className="group inline-flex min-h-12 items-center justify-center gap-3 border border-white/40 bg-transparent px-7 py-4 text-xs font-semibold uppercase tracking-[0.15em] !text-white transition-colors hover:border-white hover:bg-white hover:!text-neutral-950"
-          >
-            <span className="!text-white group-hover:!text-neutral-950">
-              Book your visit
-            </span>
+//           <Link
+//             to="/visit"
+//             className="group inline-flex min-h-12 items-center justify-center gap-3 border border-white/40 bg-transparent px-7 py-4 text-xs font-semibold uppercase tracking-[0.15em] !text-white transition-colors hover:border-white hover:bg-white hover:!text-neutral-950"
+//           >
+//             <span className="!text-white group-hover:!text-neutral-950">
+//               Book your visit
+//             </span>
 
-            <ArrowRight
-              size={16}
-              className="!text-white group-hover:!text-neutral-950"
-            />
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
+//             <ArrowRight
+//               size={16}
+//               className="!text-white group-hover:!text-neutral-950"
+//             />
+//           </Link>
+//         </div>
+//       </div>
+//     </section>
+//   );
+// }
 
 /* --------------------------------------------------------------------------
    MAIN GALLERY PAGE
@@ -771,7 +771,7 @@ export default function Gallery() {
 
         <GroupVisits />
 
-        <GalleryClosing />
+        {/* <GalleryClosing /> */}
       </main>
     </MotionConfig>
   );

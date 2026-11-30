@@ -6,8 +6,8 @@ const navLinks = [
   { name: "Home", path: "/" },
   { name: "The Exhibition", path: "/exhibition" },
   { name: "Gallery", path: "/gallery" },
-  { name: "Plan Your Visit", path: "/visit" },
   { name: "What's On", path: "/whats-on" },
+  { name: "Plan Your Visit", path: "/visit" },
   { name: "Credits & Contact", path: "/credits" },
 ];
 
@@ -98,19 +98,7 @@ export default function Navbar() {
               </NavLink>
             ))}
 
-            {/* Visit button: text turns white, bg turns black on hover */}
-            <Link
-              to="/visit"
-              className="group inline-flex items-center gap-2 border border-neutral-900 bg-transparent px-5 py-2.5 whitespace-nowrap transition-colors duration-300 hover:bg-neutral-900"
-            >
-              <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-900 transition-colors duration-300 group-hover:text-white">
-                Visit
-              </span>
-              <ArrowUpRight
-                size={13}
-                className="text-neutral-900 transition-colors duration-300 group-hover:text-white"
-              />
-            </Link>
+            
           </div>
 
           {/* Hamburger (below xl) */}

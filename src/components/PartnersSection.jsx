@@ -1,3 +1,5 @@
+const container = "mx-auto w-full max-w-[1440px] px-5 sm:px-8 xl:px-10";
+
 const partnerLogos = [
   {
     name: "Kwara state Ministry of communications",
@@ -19,9 +21,17 @@ const partnerLogos = [
     image: "/craneburg-Logo-CMYK.pdf",
     type: "pdf",
   },
+  {
+    name: "Felabration",
+    image: "/FB-Logo.png",
+    type: "image",
+  },
+  {
+    name: "Kalakuta Museum",
+    image: "/KM-Logo.png",
+    type: "image",
+  },
 ];
-
-const container = "mx-auto w-full max-w-[1440px] px-5 sm:px-8 xl:px-10";
 
 export default function PartnersSection() {
   return (
@@ -33,7 +43,7 @@ export default function PartnersSection() {
           </h3>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
           {partnerLogos.map((partner) => (
             <div
               key={partner.name}
