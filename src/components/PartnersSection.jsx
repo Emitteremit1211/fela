@@ -2,7 +2,7 @@ const container = "mx-auto w-full max-w-[1440px] px-5 sm:px-8 xl:px-10";
 
 const partnerLogos = [
   {
-    name: "Kwara state Ministry of communications",
+    name: "Kwara State Ministry of Communications",
     image: "/Kwara-State-Government-logo.jpg",
     type: "image",
   },
@@ -13,13 +13,13 @@ const partnerLogos = [
   },
   {
     name: "Kuti Heritage Museum",
-    image: "/Kuti-Heritage-Logo.jpg",
+    image: "/Kuti-Heritage-Logo.png",
     type: "image",
   },
   {
     name: "Craneburg",
-    image: "/craneburg-Logo-CMYK.pdf",
-    type: "pdf",
+    image: "/craneburg-Logo-CMYK.png",
+    type: "image",
   },
   {
     name: "Felabration",
@@ -29,6 +29,11 @@ const partnerLogos = [
   {
     name: "Kalakuta Museum",
     image: "/KM-Logo.png",
+    type: "image",
+  },
+  {
+    name: "Ilorin Innovation Hub",
+    image: "/ilorin-innovation-hub.png",
     type: "image",
   },
 ];
@@ -43,11 +48,11 @@ export default function PartnersSection() {
           </h3>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 lg:gap-3">
           {partnerLogos.map((partner) => (
             <div
               key={partner.name}
-              className="flex min-h-[125px] min-w-0 flex-col items-center justify-center gap-3 border border-neutral-300 bg-white p-4 transition-all duration-300 hover:border-neutral-500 hover:shadow-sm sm:min-h-[155px] sm:gap-4 sm:p-6"
+              className="flex min-h-[125px] min-w-0 flex-col items-center justify-center gap-3 border border-neutral-300 bg-white p-4 transition-all duration-300 hover:border-neutral-500 hover:shadow-sm sm:min-h-[155px] sm:gap-4 lg:p-4"
             >
               {partner.type === "image" ? (
                 <img
@@ -72,7 +77,7 @@ export default function PartnersSection() {
                 </object>
               )}
 
-              <p className="text-center text-[9px] font-semibold uppercase tracking-[0.1em] text-neutral-600 sm:text-[10px] sm:tracking-[0.13em]">
+              <p className="text-center text-[9px] font-semibold uppercase tracking-[0.1em] text-neutral-600 sm:text-[10px] sm:tracking-[0.1em]">
                 {partner.name}
               </p>
             </div>

@@ -138,32 +138,16 @@ const credits = [
     name: "June Creative Art Advisory (JCAA)",
   },
   {
-    label: "In partnership with",
-    name: "The Kuti Family",
+    label: "Commissioned by",
+    name: "Ilorin Innovation Hub",
   },
   {
-    label: "In collaboration with",
-    names: [
-      { name: "Felabration", logo: "/FB-Logo.png" },
-      { name: "Kalakuta Museum", logo: "/kM-Logo.png" },
-      { name: "Kuti Heritage Museum" },
-    ],
+    label: "Main sponsor",
+    name: "Craneburg Construction",
   },
   {
-    label: "Featured contributors",
-    text: "David Corio, Andy Warhol, Bernard Matussière, Leni Sinclair, Femi Bankole Osunla, Rico D’Rozario, Biyi Bandele, Musa Ganiyy, Weyinmi Atigbi, Tola Odukoya, Folu Oyefeso, Ugochukwu Emebiriodo and Logor Oluwamuyiwa.",
-  },
-  {
-    label: "Newly commissioned work",
-    name: "Williams Chechet",
-  },
-  {
-    label: "Archival materials",
-    text: "Kalakuta Museum, University of Ibadan Special Collections, Artists Rights Society, Nike Art Gallery, Lemi Ghariokwu’s Collection, the Punch newspaper archive, the Andy Warhol Foundation for the Visual Arts, the Young Art Crafts Foundation and the National Library.",
-  },
-  {
-    label: "Exhibition shop",
-    text: "Vinyl records supplied by Partisan Records in partnership with Knitting Factory Records.",
+    label: "Partners",
+    names: ["The Kuti Heritage Museum", "Kalakuta Museum", "Felabration"],
   },
 ];
 
@@ -175,71 +159,53 @@ function CreditsSection() {
           <motion.div
             variants={fadeUp}
             initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
+            animate="visible"
             className="lg:sticky lg:top-28 lg:self-start"
           >
-            <SectionLabel>Behind the Retrospective</SectionLabel>
+            <SectionLabel>About the Organisers</SectionLabel>
 
             <h2 className="font-serif text-4xl leading-tight tracking-[-0.035em] text-neutral-950 sm:text-5xl">
-              A collective
-              <span className="block italic">celebration.</span>
+              The people
+              <span className="block italic">behind it.</span>
             </h2>
 
             <p className="mt-6 max-w-md text-sm leading-8 text-neutral-500">
-              This retrospective brings together cultural
-              institutions, creative partners and the Kuti family
-              to honour the life, music and enduring influence
-              of Fela Anikulapo-Kuti.
+              This retrospective is presented, curated and supported by a
+              team of government, creative and cultural partners honouring
+              the life, music and enduring influence of Fela
+              Anikulapo-Kuti.
             </p>
           </motion.div>
 
           <motion.div
             variants={stagger}
             initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
+            animate="visible"
             className="border-t border-neutral-300"
           >
             {credits.map((credit, index) => (
               <motion.div
                 key={`${credit.label}-${index}`}
                 variants={fadeUp}
-                className="grid gap-3 border-b border-neutral-300 py-7 sm:grid-cols-[0.75fr_1.25fr] sm:gap-8"
+                className="grid gap-3 border-b border-neutral-300 py-10 sm:grid-cols-[0.75fr_1.25fr] sm:gap-8"
               >
                 <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#A77B45]">
                   {credit.label}
                 </p>
 
                 {credit.names ? (
-                  <div className="space-y-5">
-                    {credit.names.map((item) => {
-                      const name = typeof item === "string" ? item : item.name;
-                      const logo = typeof item === "string" ? null : item.logo;
-
-                      return (
-                        <div key={name} className="flex items-center gap-5">
-                          {logo && (
-                            <img
-                              src={logo}
-                              alt={`${name} logo`}
-                              loading="lazy"
-                              onError={(e) => {
-                                e.currentTarget.style.display = "none";
-                              }}
-                              className="h-14 w-14 shrink-0 object-contain sm:h-16 sm:w-16"
-                            />
-                          )}
-
-                          <h3 className="font-serif text-xl leading-snug text-neutral-950 sm:text-2xl">
-                            {name}
-                          </h3>
-                        </div>
-                      );
-                    })}
+                  <div className="space-y-2">
+                    {credit.names.map((name) => (
+                      <h3
+                        key={name}
+                        className="font-serif text-2xl leading-snug text-neutral-950 sm:text-3xl"
+                      >
+                        {name}
+                      </h3>
+                    ))}
                   </div>
                 ) : credit.name ? (
-                  <h3 className="font-serif text-xl leading-snug text-neutral-950 sm:text-2xl">
+                  <h3 className="font-serif text-2xl leading-snug text-neutral-950 sm:text-3xl">
                     {credit.name}
                   </h3>
                 ) : (

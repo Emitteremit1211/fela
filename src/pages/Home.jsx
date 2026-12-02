@@ -481,34 +481,7 @@ export default function Home() {
                 and the Kuti Heritage Museum.
               </p>
 
-              <p className="mt-5 text-sm sm:text-base leading-8 text-neutral-600">
-                The exhibition begins with Fela’s family history, examining the intellectual, cultural and political traditions that shaped his life. His grandfather, Reverend Josiah Jesse Ransome-Kuti, was an early recording artist; his father, Israel Oludotun Ransome-Kuti, was a prominent educator and founding president of the Nigeria Union of Teachers; while his mother, Funmilayo Ransome-Kuti, was a pioneering political activist and advocate for women’s rights. Their contributions, alongside those of his extended family, provide an important context for understanding Fela’s development.
-              </p>
-
-              <p className="mt-5 text-sm sm:text-base leading-8 text-neutral-600">
-                From these foundations, the exhibition traces the emergence of Afrobeat, Fela’s creative collaborations and the cultural communities surrounding Kalakuta Republic and the Afrika Shrine. It explores the relationship between his music, performance, everyday life and political expression, including the contributions of artists such as Lemi Ghariokwu, whose distinctive album designs became closely associated with Fela’s music.
-              </p>
-
-              <p className="mt-5 text-sm sm:text-base leading-8 text-neutral-600">
-                The exhibition also follows Fela’s performances across Nigeria and internationally, with particular attention to northern Nigeria. Archival records of his performance at the Niger Hotel in Ilorin on 30 August 1971 establish a historical connection with the exhibition’s host city. Photographs from Europe and the United States further document his international presence and creative relationships.
-              </p>
-
-              <p className="mt-5 text-sm sm:text-base leading-8 text-neutral-600">
-                Featured contributors include David Corio, Andy Warhol, Bernard Matussière, Leni Sinclair, Femi Bankole Osunla, Rico D’Rozario, Biyi Bandele, Musa Ganiyy, Weyinmi Atigbi, Tola Odukoya, Folu Oyefeso, Ugochukwu Emebiriodo and Logor Oluwamuyiwa, alongside a newly commissioned work by Williams Chechet. Archival materials are drawn from the Kalakuta Museum, University of Ibadan Special Collections, Artists Rights Society, Nike Art Gallery, Lemi Ghariokwu’s Collection, the Punch newspaper archive, the Andy Warhol Foundation for the Visual Arts, the Young Art Crafts Foundation and the National Library.
-              </p>
-
-              <p className="mt-5 text-sm sm:text-base leading-8 text-neutral-600">
-                A dedicated exhibition shop features Fela’s recorded music, including vinyl records supplied by Partisan Records in partnership with Knitting Factory Records.
-              </p>
-
-              <p className="mt-5 text-sm sm:text-base leading-8 text-neutral-600">
-                The exhibition aligns with the vision of His Excellency, Mallam AbdulRahman AbdulRazaq, CON, for a Kwara State that continues to harness its cultural heritage, creative talent and tourism potential as drivers of development.
-              </p>
-
-              <p className="mt-5 text-sm sm:text-base leading-8 text-neutral-600">
-                The exhibition is free and open to the public until 31 December 2026.
-              </p>
-
+              
               <div className="mt-9">
                 <TextLink to="/exhibition">Discover the exhibition</TextLink>
               </div>

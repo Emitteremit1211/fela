@@ -19,18 +19,19 @@ import {
 
 const images = {
   // All images are local, inside the public folder
-  felaOne: "/fela-1.jpg",
+  felaOne: "/Fela-Lives.JPG",
   felabrationFlyer: "/fela-2.png",
 
   earlyYears: "/Early-Years.jpg",
   funmilayo: "/Funmilayo-Ransome-Kuti.jpg",
   lagosBaby: "/Lagos-Baby.jpg",
   stateWithinState: "/State-within-a-State.jpg",
-  felaByDesign: "/Fela-by-Design.jpg",
-  stateVisit: "/State-vist.jpg",
+  felaByDesign: "/Fela-by-Design.png",
+  stateVisit: "/State-vist.png",
   felaOnTour: "/Fela-on-Tour.jpg",
   felaInIlorin: "/Fela-in-Ilorin.jpg",
   fela: "/fela-1.jpg",
+  // felainilorin: "/Fela-in-ilorin.jpg"
 };
 
 /* -------------------------------------------------------------------------- */
@@ -126,15 +127,6 @@ const Section = [
       "Image-Credit: Weyinmi Atigbi. Fela’s Obituary, 1997. The Young Art Crafts Foundation",
     dark: true,
   },
-  {
-    number: "09",
-    title: "Merch",
-    story:
-      "Explore exhibition merchandise inspired by Fela's life, music and enduring legacy. A final opportunity to carry a reminder of the experience beyond the exhibition.",
-    image: null,
-    imageAlt: "",
-    dark: false,
-  },
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -145,6 +137,11 @@ const highlight = {
   label: "Highlight",
   title: "Afro Beat Tour of Northern States, 1971",
   source: "National Library, Lagos",
+  // TODO: replace with the real National Library tour pages image
+  image: images.felaInIlorin,
+  imageAlt: "Afro Beat Tour of Northern States, 1971",
+  imageCredit:
+    "Image-Credit: New Nigerian Newspaper, Tuesday, 31 August, 1971. National Library, Lagos",
   text: "In August and September 1971, Fela Ransome-Kuti and his Africa ‘70 travelled on an extensive tour across Nigeria. The tour schedule took the band from Lagos through cities including Kwara, Zaria, Kaduna, Kano, Ibadan, Jos, Enugu, Calabar, Port Harcourt and Benin. Published in the New Nigerian, these pages document the scale of Fela’s growing national presence, introducing the band members who made up Africa ‘70 and showing the band both performing and preparing for the journey. The tour reflects an important period in Fela’s career, when Afrobeat was reaching audiences well beyond Lagos and establishing a following across different parts of the country.",
 };
 
@@ -205,7 +202,7 @@ const goodToKnow = [
   {
     icon: Clock,
     title: "How long to allow",
-    text: "Plan for about two hours to move through all nine Section at an easy pace.",
+    text: "Plan for about two hours to move through all Eight Section at an easy pace.",
   },
   {
     icon: Users,
@@ -415,30 +412,54 @@ function Chapter({ chapter, index }) {
 /* -------------------------------------------------------------------------- */
 
 function Highlight() {
+  const [failed, setFailed] = useState(false);
+
   return (
-    <section className="bg-[#f0eee8] px-6 py-20 md:px-12 md:py-28">
+    <section className=" bg-[#f0eee8] px-6 py-20 md:px-12 md:py-28">
       <motion.div
         variants={fadeUp}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.2 }}
-        className="mx-auto max-w-4xl"
+        className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-16"
       >
-        <span className="text-xs uppercase tracking-[0.3em] text-[#a47b43]">
-          {highlight.label}
-        </span>
+        <div>
+          <span className="text-xs uppercase tracking-[0.3em] text-[#a47b43]">
+            {highlight.label}
+          </span>
 
-        <h2 className="mt-5 font-serif text-4xl leading-tight md:text-5xl">
-          {highlight.title}
-        </h2>
+          <h2 className="mt-5 font-serif text-4xl leading-tight md:text-5xl">
+            {highlight.title}
+          </h2>
 
-        <p className="mt-3 text-sm italic text-neutral-500">
-          {highlight.source}
-        </p>
+          <p className="mt-3 text-sm italic text-neutral-500">
+            {highlight.source}
+          </p>
 
-        <p className="mt-8 text-base leading-8 text-neutral-600">
-          {highlight.text}
-        </p>
+          <p className="mt-8 text-base leading-8 text-neutral-600">
+            {highlight.text}
+          </p>
+        </div>
+
+        {highlight.image && !failed && (
+          <figure>
+            <div className="aspect-[5/4] overflow-hidden bg-neutral-300">
+              <img
+                src={highlight.image}
+                alt={highlight.imageAlt}
+                loading="lazy"
+                onError={() => setFailed(true)}
+                className="h-full w-full object-cover"
+              />
+            </div>
+
+            {highlight.imageCredit && (
+              <figcaption className="mt-3 text-xs leading-5 text-neutral-500">
+                {highlight.imageCredit}
+              </figcaption>
+            )}
+          </figure>
+        )}
       </motion.div>
     </section>
   );
@@ -624,7 +645,7 @@ export default function Exhibition() {
               </h1>
 
               {/* <p className="mt-8 max-w-xl text-base leading-8 text-white/75 md:text-lg">
-                Nine Section. One extraordinary life. Explore the story,
+                Eight Section. One extraordinary life. Explore the story,
                 music, struggles and legacy of one of Africa's most
                 influential cultural icons.
               </p> */}
@@ -669,7 +690,7 @@ export default function Exhibition() {
               <p className="max-w-2xl text-lg leading-9 text-neutral-600">
                 Fela's story cannot be told through music alone. It is a
                 story of family, identity, creativity, courage, resistance
-                and influence. Through nine Section, this retrospective
+                and influence. Through Eight Section, this retrospective
                 invites visitors to encounter the many dimensions of his
                 remarkable life and the world he helped shape.
               </p>
@@ -722,7 +743,7 @@ export default function Exhibition() {
             </span>
 
             <h2 className="mt-4 font-serif text-5xl md:text-7xl">
-              Nine Section.
+              Eight Section.
             </h2>
 
             <p className="mt-5 max-w-xl leading-8 text-neutral-500">
@@ -761,7 +782,7 @@ export default function Exhibition() {
           </div>
         </section>
 
-        {/* ALL NINE Section */}
+        {/* ALL Eight Section */}
         {Section.map((chapter, index) => (
           <Chapter key={chapter.number} chapter={chapter} index={index} />
         ))}
