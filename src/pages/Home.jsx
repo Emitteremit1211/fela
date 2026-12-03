@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
+  ArrowUp,
   ArrowUpRight,
   CalendarDays,
   Clock3,
@@ -83,120 +85,61 @@ const exhibitionDetails = [
   },
 ];
 
-// const marqueeItems = [
-//   "Afrobeat",
-//   "Kalakuta Republic",
-//   "The Afrika Shrine",
-//   "Photography",
-//   "Archival Film",
-//   "Music & Sound",
-//   "Legacy",
-// ];
-
-const exhibitionThemes = [
+// Intro: the lead paragraph (always visible) stops at "Kuti Heritage Museum".
+// Everything below is revealed by "Discover the exhibition".
+const introCredits = [
+  { label: "Presented by", value: "Kwara State Ministry of Communications" },
+  { label: "Curated & produced by", value: "June Creative Art Advisory (JCAA)" },
   {
-    number: "01",
-    title: "The Family & The Making",
-    image: archiveImages.family,
-    imageAlt: "The Ransome-Kuti family in an early 1940s photograph",
-    description:
-      "Explore the family history, formative experiences and influences that helped shape Fela's life and artistic vision.",
-  },
-  {
-    number: "02",
-    title: "The Sound of Afrobeat",
-    image: archiveImages.shrine,
-    imageAlt: "The New Afrika Shrine in Lagos",
-    description:
-      "Discover the development of Afrobeat, the musicians and collaborators behind its sound, and its influence across generations.",
-  },
-  {
-    number: "03",
-    title: "Kalakuta & The Shrine",
-    image: archiveImages.shrineView,
-    imageAlt: "Another exterior view of the New Afrika Shrine in Lagos",
-    description:
-      "Step into the cultural and political world of Kalakuta Republic and the Afrika Shrine, central spaces in Fela's life and work.",
-  },
-  {
-    number: "04",
-    title: "The Image & The Legacy",
-    image: archiveImages.legacy,
-    imageAlt: "Front view of the Afrika Shrine in Lagos",
-    description:
-      "Encounter the photography, artwork, performances and visual language that helped make Fela an enduring cultural figure.",
+    label: "In partnership with",
+    value: "The Kuti family, Felabration, Kalakuta Museum & Kuti Heritage Museum",
   },
 ];
 
-// Please verify these against the curators' research before publishing.
-const timeline = [
+const introBlocks = [
   {
-    year: "1938",
-    title: "Born in Abeokuta",
-    text: "Fela Ransome-Kuti is born into a family of educators, activists and public figures.",
+    label: "The Family",
+    title: "Where it begins",
+    text: "The exhibition begins with Fela’s family history, examining the intellectual, cultural and political traditions that shaped his life. His grandfather, Reverend Josiah Jesse Ransome-Kuti, was an early recording artist; his father, Israel Oludotun Ransome-Kuti, was a prominent educator and founding president of the Nigeria Union of Teachers; while his mother, Funmilayo Ransome-Kuti, was a pioneering political activist and advocate for women’s rights. Their contributions, alongside those of his extended family, provide an important context for understanding Fela’s development.",
   },
   {
-    year: "1958",
-    title: "Music studies in London",
-    text: "He travels to London to study music, laying the foundation for his work as a composer and bandleader.",
+    label: "The Sound",
+    title: "Afrobeat, Kalakuta & the Shrine",
+    text: "From these foundations, the exhibition traces the emergence of Afrobeat, Fela’s creative collaborations and the cultural communities surrounding Kalakuta Republic and the Afrika Shrine. It explores the relationship between his music, performance, everyday life and political expression, including the contributions of artists such as Lemi Ghariokwu, whose distinctive album designs became closely associated with Fela’s music.",
   },
   {
-    year: "1969",
-    title: "A turning point in the United States",
-    text: "Encounters with the Black Power movement deepen his politics and sharpen the voice of his music.",
-  },
-  {
-    year: "1971",
-    title: "Performing in Ilorin",
-    text: "On 30 August, Fela performs at Niger Hotel in Ilorin, a chapter that connects his story to this city.",
-  },
-  {
-    year: "1970s",
-    title: "Kalakuta & The Shrine",
-    text: "His Lagos compound and the Afrika Shrine become centres of music, community and defiance.",
-  },
-  {
-    year: "1977",
-    title: "The Kalakuta raid",
-    text: "The compound is attacked, a defining moment that shaped both his life and his later work.",
-  },
-  {
-    year: "1997",
-    title: "A legacy that endures",
-    text: "Fela passes away on 2 August, leaving behind a body of work that continues to inspire new generations.",
+    label: "The Journey",
+    title: "From Ilorin to the world",
+    text: "The exhibition also follows Fela’s performances across Nigeria and internationally, with particular attention to northern Nigeria. Archival records of his performance at the Niger Hotel in Ilorin on 30 August 1971 establish a historical connection with the exhibition’s host city. Photographs from Europe and the United States further document his international presence and creative relationships.",
   },
 ];
 
-const galleryTiles = [
-  {
-    src: archiveImages.family,
-    alt: "The Ransome-Kuti family, including Fela as a child",
-    caption: "Family & Early Life",
-    position: "50% 22%",
-    span: "col-span-2 row-span-2",
-  },
-  {
-    src: archiveImages.shrine,
-    alt: "Exterior of the New Afrika Shrine in Lagos",
-    caption: "The Shrine",
-    position: "50% 50%",
-    span: "",
-  },
-  {
-    src: archiveImages.legacy,
-    alt: "Front view of the New Afrika Shrine in Lagos",
-    caption: "The Shrine & Its Legacy",
-    position: "50% 40%",
-    span: "",
-  },
-  {
-    src: archiveImages.family,
-    alt: "The Ransome-Kuti family in an early 1940s photograph",
-    caption: "Family & History",
-    position: "50% 42%",
-    span: "col-span-2",
-  },
+const introContributors = [
+  "David Corio",
+  "Andy Warhol",
+  "Bernard Matussière",
+  "Leni Sinclair",
+  "Femi Bankole Osunla",
+  "Rico D’Rozario",
+  "Biyi Bandele",
+  "Musa Ganiyy",
+  "Weyinmi Atigbi",
+  "Tola Odukoya",
+  "Folu Oyefeso",
+  "Ugochukwu Emebiriodo",
+  "Logor Oluwamuyiwa",
 ];
+
+const introCommissioned = "Williams Chechet";
+
+const introArchives =
+  "Archival materials are drawn from the Kalakuta Museum, University of Ibadan Special Collections, Artists Rights Society, Nike Art Gallery, Lemi Ghariokwu’s Collection, the Punch newspaper archive, the Andy Warhol Foundation for the Visual Arts, the Young Art Craft Foundation and the National Library.";
+
+const introShop =
+  "A dedicated exhibition shop features Fela’s recorded music, including vinyl records supplied by Partisan Records in partnership with Knitting Factory Records.";
+
+const introVision =
+  "The exhibition aligns with the vision of His Excellency, Mallam AbdulRahman AbdulRazaq, CON, for a Kwara State that continues to harness its cultural heritage, creative talent and tourism potential as drivers of development.";
 
 /* ------------------------------------------------------------------ */
 /* Animation                                                            */
@@ -259,25 +202,6 @@ function Cta({ to, children, variant = "light", icon: Icon = ArrowUpRight }) {
   );
 }
 
-function TextLink({ to, children, tone = "dark", icon: Icon = ArrowRight }) {
-  const tones = {
-    dark: "border-neutral-900 text-neutral-900",
-    light: "border-white/60 text-white",
-  }[tone];
-
-  return (
-    <Link
-      to={to}
-      className={`inline-flex items-center gap-4 pb-2.5 border-b hover:gap-6 transition-all duration-300 ${tones}`}
-    >
-      <span className="text-[10px] sm:text-xs uppercase tracking-[0.17em] font-semibold">
-        {children}
-      </span>
-      <Icon size={15} />
-    </Link>
-  );
-}
-
 function Eyebrow({ children, tone = "dark" }) {
   return (
     <div className="flex items-center gap-3 mb-6">
@@ -293,34 +217,22 @@ function Eyebrow({ children, tone = "dark" }) {
   );
 }
 
-// Re-enable together with `marqueeItems` above and <Marquee /> in the page.
-// function Marquee() {
-//   const items = [...marqueeItems, ...marqueeItems];
-//
-//   return (
-//     <div className="overflow-hidden bg-neutral-900 border-y border-neutral-800 py-5">
-//       <motion.div
-//         className="flex w-max items-center whitespace-nowrap"
-//         animate={{ x: ["0%", "-50%"] }}
-//         transition={{ duration: 34, ease: "linear", repeat: Infinity }}
-//       >
-//         {items.map((item, i) => (
-//           <div key={i} className="flex items-center gap-10 pr-10">
-//             <span className="display-font text-2xl sm:text-3xl text-neutral-300">
-//               {item}
-//             </span>
-//             <span className="text-[10px] text-amber-600">◆</span>
-//           </div>
-//         ))}
-//       </motion.div>
-//     </div>
-//   );
-// }
-
 /* ------------------------------------------------------------------ */
 /* Page                                                                 */
 /* ------------------------------------------------------------------ */
 export default function Home() {
+  const [expanded, setExpanded] = useState(false);
+
+  const toggleIntro = () => {
+    // When collapsing, bring the reader back to the top of the intro
+    if (expanded) {
+      document
+        .getElementById("intro")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    setExpanded((v) => !v);
+  };
+
   return (
     <div className="bg-white text-neutral-900 overflow-hidden">
       {/* HERO */}
@@ -453,37 +365,200 @@ export default function Home() {
       </section>
 
       {/* INTRODUCTION */}
-      <section className={sectionPad}>
+      <section
+        id="intro"
+        className={`${sectionPad} scroll-mt-20 bg-gradient-to-b from-white via-amber-50/40 to-white`}
+      >
         <div className={container}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
-            <motion.div {...inView} className="lg:col-span-5">
+            {/* Left: heading */}
+            <motion.div {...inView} className="lg:col-span-5 lg:sticky lg:top-28">
               <Eyebrow>About the exhibition</Eyebrow>
 
               <h2 className="display-font text-5xl sm:text-6xl lg:text-7xl leading-[0.98] font-medium tracking-tight">
                 More than
                 <br />
-                <span className="italic">music.</span>
+                <span className="italic text-amber-800">music.</span>
                 <br />
                 A movement.
               </h2>
+
+              <div className="mt-10 hidden lg:flex items-center gap-4">
+                <span className="h-px w-16 bg-amber-700" />
+                <p className="text-[10px] uppercase tracking-[0.24em] text-neutral-500">
+                  Ilorin · 2026
+                </p>
+              </div>
             </motion.div>
 
+            {/* Right: text */}
             <motion.div {...inView} className="lg:col-span-7 lg:pt-12">
-              <p className="text-lg sm:text-xl leading-9 text-neutral-800">
-                Presented by the Kwara State Ministry of Communications,
-                Fela Anikulapo-Kuti: A Retrospective brings together
-                photography, archival documents, music, film, artworks and
-                personal objects to explore the life and enduring legacy of
-                one of Africa’s most influential musicians and cultural
-                figures. The exhibition is curated and produced by June
-                Creative Art Advisory (JCAA) in partnership with the Kuti
-                family and in collaboration with Felabration, Kalakuta Museum
-                and the Kuti Heritage Museum.
-              </p>
+              {/* Lead paragraph, always visible, stops at "Kuti Heritage Museum" */}
+              <div className="border-l-2 border-amber-700 pl-6 sm:pl-8">
+                <p
+                  className="display-font text-xl sm:text-2xl leading-[1.7] text-neutral-800
+                  first-letter:float-left first-letter:mr-3 first-letter:mt-1
+                  first-letter:text-7xl first-letter:leading-[0.8] first-letter:font-medium first-letter:text-amber-800"
+                >
+                  Presented by the Kwara State Ministry of Communications,
+                  Fela Anikulapo-Kuti: A Retrospective brings together
+                  photography, archival documents, music, film, artworks and
+                  personal objects to explore the life and enduring legacy of
+                  one of Africa’s most influential musicians and cultural
+                  figures. The exhibition is curated and produced by June
+                  Creative Art Advisory (JCAA) in partnership with the Kuti
+                  family and in collaboration with Felabration, Kalakuta
+                  Museum and the Kuti Heritage Museum.
+                </p>
+              </div>
 
-              
-              <div className="mt-9">
-                <TextLink to="/exhibition">Discover the exhibition</TextLink>
+              {/* Credits strip */}
+              <dl className="mt-10 grid grid-cols-1 sm:grid-cols-3 border-y border-neutral-300">
+                {introCredits.map((c, i) => (
+                  <div
+                    key={c.label}
+                    className={`py-5 sm:px-5 ${
+                      i === 0 ? "sm:pl-0" : "sm:border-l sm:border-neutral-300"
+                    } ${i !== 0 ? "border-t sm:border-t-0 border-neutral-300" : ""}`}
+                  >
+                    <dt className="text-[10px] uppercase tracking-[0.2em] text-amber-800 font-semibold">
+                      {c.label}
+                    </dt>
+                    <dd className="mt-2 text-sm leading-6 text-neutral-800">
+                      {c.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              {/* Revealed content */}
+              <AnimatePresence initial={false}>
+                {expanded && (
+                  <motion.div
+                    id="intro-more"
+                    key="more"
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.5, ease: "easeInOut" }}
+                    className="overflow-hidden"
+                  >
+                    <div className="pt-12 space-y-12">
+                      {/* Three story blocks */}
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        {introBlocks.map((b) => (
+                          <article
+                            key={b.label}
+                            className="border-t-2 border-neutral-900 pt-5"
+                          >
+                            <p className="text-[10px] uppercase tracking-[0.22em] text-amber-800 font-semibold">
+                              {b.label}
+                            </p>
+                            <h3 className="display-font text-2xl leading-tight mt-3 text-neutral-900">
+                              {b.title}
+                            </h3>
+                            <p className="mt-4 text-[15px] leading-7 text-neutral-600">
+                              {b.text}
+                            </p>
+                          </article>
+                        ))}
+                      </div>
+
+                      {/* Contributors */}
+                      <div className="bg-neutral-900 text-white p-7 sm:p-10">
+                        <p className="text-[10px] uppercase tracking-[0.24em] text-amber-500 font-semibold">
+                          Featured contributors
+                        </p>
+
+                        <div className="mt-6 flex flex-wrap gap-2.5">
+                          {introContributors.map((name) => (
+                            <span
+                              key={name}
+                              className="border border-white/25 px-3.5 py-1.5 text-sm text-white/90"
+                            >
+                              {name}
+                            </span>
+                          ))}
+                        </div>
+
+                        <p className="mt-6 text-sm text-white/70 leading-7">
+                          Alongside a newly commissioned work by{" "}
+                          <span className="text-white font-semibold">
+                            {introCommissioned}
+                          </span>
+                          .
+                        </p>
+
+                        <p className="mt-6 pt-6 border-t border-white/15 text-sm text-white/60 leading-7">
+                          {introArchives}
+                        </p>
+                      </div>
+
+                      {/* Shop + vision */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div className="border border-neutral-300 bg-white p-7">
+                          <p className="text-[10px] uppercase tracking-[0.22em] text-amber-800 font-semibold">
+                            Exhibition shop
+                          </p>
+                          <p className="mt-4 text-[15px] leading-7 text-neutral-600">
+                            {introShop}
+                          </p>
+                        </div>
+
+                        <div className="border border-neutral-300 bg-white p-7">
+                          <p className="text-[10px] uppercase tracking-[0.22em] text-amber-800 font-semibold">
+                            Our vision
+                          </p>
+                          <p className="mt-4 text-[15px] leading-7 text-neutral-600">
+                            {introVision}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Closing note */}
+                      <div className="flex items-center gap-4 bg-amber-100/70 border border-amber-300/60 px-6 py-5">
+                        <Ticket size={20} className="text-amber-800 shrink-0" />
+                        <p className="text-sm sm:text-base font-semibold text-neutral-900">
+                          The exhibition is free and open to the public until
+                          31 December 2026.
+                        </p>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              {/* Toggle: always below the text, so "Read less" stays visible */}
+              <div className="mt-10">
+                <button
+                  type="button"
+                  onClick={toggleIntro}
+                  aria-expanded={expanded}
+                  aria-controls="intro-more"
+                  className={`group inline-flex items-center gap-4 px-7 py-4 transition-colors duration-300 ${
+                    expanded
+                      ? "border border-neutral-900 hover:bg-neutral-900"
+                      : "bg-neutral-900 hover:bg-amber-700"
+                  }`}
+                >
+                  <span
+                    className={`text-[10px] sm:text-xs uppercase tracking-[0.17em] font-semibold transition-colors duration-300 ${
+                      expanded
+                        ? "text-neutral-900 group-hover:text-white"
+                        : "text-white"
+                    }`}
+                  >
+                    {expanded ? "Read less" : "Discover the exhibition"}
+                  </span>
+                  {expanded ? (
+                    <ArrowUp
+                      size={16}
+                      className="text-neutral-900 group-hover:text-white transition-colors duration-300"
+                    />
+                  ) : (
+                    <ArrowRight size={16} className="text-white" />
+                  )}
+                </button>
               </div>
             </motion.div>
           </div>
